@@ -1,0 +1,11 @@
+[project]
+name = "matlab-migrator"
+version = "0.1.0"
+description = "MATLAB to Python translation with numerical verification against GNU Octave"
+requires-python = ">=3.11"
+dependencies = ["numpy", "scipy", "httpx", "python-dotenv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["octave: needs GNU Octave installed"]

@@ -1,0 +1,252 @@
+{
+ "mode": "agent",
+ "source": "% External: TheAlgorithms/MATLAB-Octave, algorithms/machine_learning/Linear-Regression/\n% gradientdescent.m and computecost.m (MIT).\n% Driver (ours): fit a line to deterministic data. The functions below are copied verbatim.\nt = (1:20)';\nx = [ones(20, 1), t];\nY = 3 + 2*t + 0.5*sin(t);\nTheta0 = zeros(2, 1);\nJ0 = computecost(x, Y, Theta0);\nTheta = gradientdescent(x, Y, Theta0, 0.005, 1500);\nJ = computecost(x, Y, Theta);\npred = x * Theta;\n\n% This function demonstrates gradient descent in case of linear regression with one variable.\n\n% Theta is a column vector with two elements which this function returns after modifying it.\n\n% This function receives the feature vector x, vector of actual target variables Y, Theta\n\n% containing initial values of theta_0 and theta_1, learning rate Alpha, number of iterations\n\n% noi.\n\nfunction Theta = gradientdescent(x, Y, Theta, Alpha, noi)\n\n    n = length(Y); % Number of training examples. \n\n    for i = 1:noi \n\n        theta_1 = Theta(1) - Alpha * (1 / n) * sum(((x * Theta) - Y) .* x(:, 1)); % Temporary variable to simultaneously update theta_0 but i have used 1 to\n\n                                                                                  % avoid confusion since indexing in MATLAB/Octave starts from 1.\n\n        theta_2 = Theta(2) - Alpha * (1 / n) * sum(((x * Theta) - Y) .* x(:, 2)); % Temporary variable to simultaneously update theta_1.\n\n        Theta(1) = theta_1; % Assigning first temporary value to update first actual value simultaneously.  \n    \n        Theta(2) = theta_2; % Assigning second temporary value to update second actual value simultaneously. \n\n    end\n\nend\n\nfunction j = computecost(x, Y, Theta)\n\nn = length(Y); % Number of training examples.\n \nj = 0;\n\nj = (1 / (2 * n)) * sum(((x * Theta) - Y).^2); \n\nend\n",
+ "events": [
+  {
+   "stage": "precheck",
+   "round": 0,
+   "t": 0.013
+  },
+  {
+   "stage": "translate",
+   "round": 1,
+   "t": 0.26
+  },
+  {
+   "stage": "run",
+   "round": 1,
+   "python_src": "import numpy as np\n\n# External: TheAlgorithms/MATLAB-Octave, algorithms/machine_learning/Linear-Regression/\n# gradientdescent.m and computecost.m (MIT).\n# Driver (ours): fit a line to deterministic data. The functions below are copied verbatim.\nt = np.arange(1, 21).reshape(-1, 1)\nx = np.hstack((np.ones((20, 1)), t))\nY = 3 + 2 * t + 0.5 * np.sin(t)\nTheta0 = np.zeros((2, 1))\nJ0 = computecost(x, Y, Theta0)\nTheta = gradientdescent(x, Y, Theta0, 0.005, 1500)\nJ = computecost(x, Y, Theta)\npred = x @ Theta\n\n# This function demonstrates gradient descent in case of linear regression with one variable.\n\n# Theta is a column vector with two elements which this function returns after modifying it.\n\n# This function receives the feature vector x, vector of actual target variables Y, Theta\n\n# containing initial values of theta_0 and theta_1, learning rate Alpha, number of iterations\n\n# noi.\n\ndef gradientdescent(x, Y, Theta, Alpha, noi):\n    n = len(Y)  # Number of training examples.\n\n    for i in range(1, noi + 1):\n        theta_1 = Theta[0] - Alpha * (1 / n) * np.sum(((x @ Theta) - Y) * x[:, 0])  # Temporary variable to simultaneously update theta_0 but i have used 1 to\n                                                                                     # avoid confusion since indexing in MATLAB/Octave starts from 1.\n\n        theta_2 = Theta[1] - Alpha * (1 / n) * np.sum(((x @ Theta) - Y) * x[:, 1])  # Temporary variable to simultaneously update theta_1.\n\n        Theta[0] = theta_1  # Assigning first temporary value to update first actual value simultaneously.\n\n        Theta[1] = theta_2  # Assigning second temporary value to update second actual value simultaneously.\n\n    return Theta\n\ndef computecost(x, Y, Theta):\n    n = len(Y)  # Number of training examples.\n\n    j = 0\n\n    j = (1 / (2 * n)) * np.sum(((x @ Theta) - Y) ** 2)\n\n    return j",
+   "t": 3.08
+  },
+  {
+   "stage": "compare",
+   "round": 1,
+   "matched": 0,
+   "total": 8,
+   "ok": false,
+   "checkpoints_matched": 4,
+   "checkpoints_total": 11,
+   "checkpoints": [
+    {
+     "name": "t",
+     "occurrence": 1,
+     "line": 4,
+     "status": "match"
+    },
+    {
+     "name": "x",
+     "occurrence": 1,
+     "line": 5,
+     "status": "match"
+    },
+    {
+     "name": "Y",
+     "occurrence": 1,
+     "line": 6,
+     "status": "match"
+    },
+    {
+     "name": "Theta0",
+     "occurrence": 1,
+     "line": 7,
+     "status": "match"
+    },
+    {
+     "name": "computecost#1",
+     "occurrence": 1,
+     "line": 51,
+     "status": "not_reached"
+    },
+    {
+     "name": "J0",
+     "occurrence": 1,
+     "line": 8,
+     "status": "not_reached"
+    },
+    {
+     "name": "gradientdescent#1",
+     "occurrence": 1,
+     "line": 41,
+     "status": "not_reached"
+    },
+    {
+     "name": "Theta",
+     "occurrence": 1,
+     "line": 9,
+     "status": "not_reached"
+    },
+    {
+     "name": "computecost#1",
+     "occurrence": 2,
+     "line": 51,
+     "status": "not_reached"
+    },
+    {
+     "name": "J",
+     "occurrence": 1,
+     "line": 10,
+     "status": "not_reached"
+    },
+    {
+     "name": "pred",
+     "occurrence": 1,
+     "line": 11,
+     "status": "not_reached"
+    }
+   ],
+   "final_mismatches": [],
+   "divergence": "The Python script crashed:\nTraceback (most recent call last):\n  File \"/tmp/mm_py_w3wuhxmr/__runner.py\", line 122, in <module>\n    exec(compile(f.read(), \"prog.py\", \"exec\"), g)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"prog.py\", line 10, in <module>\n    J0 = computecost(x, Y, Theta0)\n         ^^^^^^^^^^^\nNameError: name 'computecost' is not defined\n\n\nCheckpoints matched: 4/11 (in MATLAB execution order).\nFirst divergence: output 1 of local function 'computecost' (1st call), after MATLAB line 51: `end`\n  The Python program crashed before producing this value.\nEverything before it matched: t, x, Y, Theta0\n6 later checkpoint(s) also don't match (often a consequence of this one).",
+   "t": 3.255
+  },
+  {
+   "stage": "retry",
+   "round": 2,
+   "feedback": "The Python script crashed:\nTraceback (most recent call last):\n  File \"/tmp/mm_py_w3wuhxmr/__runner.py\", line 122, in <module>\n    exec(compile(f.read(), \"prog.py\", \"exec\"), g)\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"prog.py\", line 10, in <module>\n    J0 = computecost(x, Y, Theta0)\n         ^^^^^^^^^^^\nNameError: name 'computecost' is not defined\n\n\nCheckpoints matched: 4/11 (in MATLAB execution order).\nFirst divergence: output 1 of local function 'computecost' (1st call), after MATLAB line 51: `end`\n  The Python program crashed before producing this value.\nEverything before it matched: t, x, Y, Theta0\n6 later checkpoint(s) also don't match (often a consequence of this one).",
+   "t": 3.255
+  },
+  {
+   "stage": "repair",
+   "round": 2,
+   "tool": "submit_fix",
+   "args": "{'diagnosis': 'Python executes top-to-bottom, so computecost/gradientdescent were called before their def statements. Moved both function definitions above the driver code (MATLAB allows definitions a",
+   "t": 10.142
+  },
+  {
+   "stage": "repair",
+   "round": 2,
+   "tool": "run_python_snippet",
+   "args": "{'code': 'import numpy as np\\n\\ndef gradientdescent(x, Y, Theta, Alpha, noi):\\n    n = len(Y)\\n    for i in range(1, noi + 1):\\n        theta_1 = Theta[0] - Alpha * (1 / n) * np.sum(((x @ Theta) - Y) ",
+   "t": 19.009
+  },
+  {
+   "stage": "repair",
+   "round": 2,
+   "tool": "run_python_snippet",
+   "args": "{'code': 'import numpy as np\\n\\ndef gradientdescent(x, Y, Theta, Alpha, noi):\\n    Theta = Theta.copy()  # MATLAB pass-by-value\\n    n = len(Y)\\n    for i in range(1, noi + 1):\\n        theta_1 = Thet",
+   "t": 50.263
+  },
+  {
+   "stage": "repair",
+   "round": 2,
+   "tool": "submit_fix",
+   "args": "{'diagnosis': \"Two bugs: (1) `x[:, 0]` is 1-D so `(x@Theta - Y) * x[:, 0]` broadcast to a (20,20) matrix instead of MATLAB's (20,1) element-wise product, causing divergence to NaN \u2014 fixed by slicing c",
+   "t": 57.729
+  },
+  {
+   "stage": "diagnosis",
+   "round": 2,
+   "diagnosis": "Two bugs: (1) `x[:, 0]` is 1-D so `(x@Theta - Y) * x[:, 0]` broadcast to a (20,20) matrix instead of MATLAB's (20,1) element-wise product, causing divergence to NaN \u2014 fixed by slicing columns as 2-D (`x[:, 0:1]`, `x[:, 1:2]`). (2) MATLAB passes Theta by value, so gradientdescent mutated the caller's Theta0 in place \u2014 fixed with Theta = Theta.copy() at function entry. Also moved function definitions above the driver code since Python requires definition before use.",
+   "submitted": true,
+   "t": 57.729
+  },
+  {
+   "stage": "run",
+   "round": 2,
+   "python_src": "import numpy as np\n\n# External: TheAlgorithms/MATLAB-Octave, algorithms/machine_learning/Linear-Regression/\n# gradientdescent.m and computecost.m (MIT).\n# Driver (ours): fit a line to deterministic data. The functions below are copied verbatim.\n\n# This function demonstrates gradient descent in case of linear regression with one variable.\n\n# Theta is a column vector with two elements which this function returns after modifying it.\n\n# This function receives the feature vector x, vector of actual target variables Y, Theta\n\n# containing initial values of theta_0 and theta_1, learning rate Alpha, number of iterations\n\n# noi.\n\ndef gradientdescent(x, Y, Theta, Alpha, noi):\n    Theta = Theta.copy()  # MATLAB passes arguments by value; don't mutate the caller's array.\n    n = len(Y)  # Number of training examples.\n\n    for i in range(1, noi + 1):\n        theta_1 = Theta[0] - Alpha * (1 / n) * np.sum(((x @ Theta) - Y) * x[:, 0:1])  # Temporary variable to simultaneously update theta_0 but i have used 1 to\n                                                                                       # avoid confusion since indexing in MATLAB/Octave starts from 1.\n\n        theta_2 = Theta[1] - Alpha * (1 / n) * np.sum(((x @ Theta) - Y) * x[:, 1:2])  # Temporary variable to simultaneously update theta_1.\n\n        Theta[0] = theta_1  # Assigning first temporary value to update first actual value simultaneously.\n\n        Theta[1] = theta_2  # Assigning second temporary value to update second actual value simultaneously.\n\n    return Theta\n\n\ndef computecost(x, Y, Theta):\n    n = len(Y)  # Number of training examples.\n\n    j = 0\n\n    j = (1 / (2 * n)) * np.sum(((x @ Theta) - Y) ** 2)\n\n    return j\n\n\nt = np.arange(1, 21).reshape(-1, 1)\nx = np.hstack((np.ones((20, 1)), t))\nY = 3 + 2 * t + 0.5 * np.sin(t)\nTheta0 = np.zeros((2, 1))\nJ0 = computecost(x, Y, Theta0)\nTheta = gradientdescent(x, Y, Theta0, 0.005, 1500)\nJ = computecost(x, Y, Theta)\npred = x @ Theta\n",
+   "t": 57.729
+  },
+  {
+   "stage": "compare",
+   "round": 2,
+   "matched": 8,
+   "total": 8,
+   "ok": true,
+   "checkpoints_matched": 11,
+   "checkpoints_total": 11,
+   "checkpoints": [
+    {
+     "name": "t",
+     "occurrence": 1,
+     "line": 4,
+     "status": "match"
+    },
+    {
+     "name": "x",
+     "occurrence": 1,
+     "line": 5,
+     "status": "match"
+    },
+    {
+     "name": "Y",
+     "occurrence": 1,
+     "line": 6,
+     "status": "match"
+    },
+    {
+     "name": "Theta0",
+     "occurrence": 1,
+     "line": 7,
+     "status": "match"
+    },
+    {
+     "name": "computecost#1",
+     "occurrence": 1,
+     "line": 51,
+     "status": "match"
+    },
+    {
+     "name": "J0",
+     "occurrence": 1,
+     "line": 8,
+     "status": "match"
+    },
+    {
+     "name": "gradientdescent#1",
+     "occurrence": 1,
+     "line": 41,
+     "status": "match"
+    },
+    {
+     "name": "Theta",
+     "occurrence": 1,
+     "line": 9,
+     "status": "match"
+    },
+    {
+     "name": "computecost#1",
+     "occurrence": 2,
+     "line": 51,
+     "status": "match"
+    },
+    {
+     "name": "J",
+     "occurrence": 1,
+     "line": 10,
+     "status": "match"
+    },
+    {
+     "name": "pred",
+     "occurrence": 1,
+     "line": 11,
+     "status": "match"
+    }
+   ],
+   "final_mismatches": [],
+   "divergence": null,
+   "t": 57.849
+  },
+  {
+   "stage": "verdict",
+   "round": 0,
+   "verdict": "verified",
+   "matched": 8,
+   "total": 8,
+   "checkpoints_matched": 11,
+   "checkpoints_total": 11,
+   "message": "All 11 checkpoints and 8 final variables match (round 2).",
+   "best_python": "import numpy as np\n\n# External: TheAlgorithms/MATLAB-Octave, algorithms/machine_learning/Linear-Regression/\n# gradientdescent.m and computecost.m (MIT).\n# Driver (ours): fit a line to deterministic data. The functions below are copied verbatim.\n\n# This function demonstrates gradient descent in case of linear regression with one variable.\n\n# Theta is a column vector with two elements which this function returns after modifying it.\n\n# This function receives the feature vector x, vector of actual target variables Y, Theta\n\n# containing initial values of theta_0 and theta_1, learning rate Alpha, number of iterations\n\n# noi.\n\ndef gradientdescent(x, Y, Theta, Alpha, noi):\n    Theta = Theta.copy()  # MATLAB passes arguments by value; don't mutate the caller's array.\n    n = len(Y)  # Number of training examples.\n\n    for i in range(1, noi + 1):\n        theta_1 = Theta[0] - Alpha * (1 / n) * np.sum(((x @ Theta) - Y) * x[:, 0:1])  # Temporary variable to simultaneously update theta_0 but i have used 1 to\n                                                                                       # avoid confusion since indexing in MATLAB/Octave starts from 1.\n\n        theta_2 = Theta[1] - Alpha * (1 / n) * np.sum(((x @ Theta) - Y) * x[:, 1:2])  # Temporary variable to simultaneously update theta_1.\n\n        Theta[0] = theta_1  # Assigning first temporary value to update first actual value simultaneously.\n\n        Theta[1] = theta_2  # Assigning second temporary value to update second actual value simultaneously.\n\n    return Theta\n\n\ndef computecost(x, Y, Theta):\n    n = len(Y)  # Number of training examples.\n\n    j = 0\n\n    j = (1 / (2 * n)) * np.sum(((x @ Theta) - Y) ** 2)\n\n    return j\n\n\nt = np.arange(1, 21).reshape(-1, 1)\nx = np.hstack((np.ones((20, 1)), t))\nY = 3 + 2 * t + 0.5 * np.sin(t)\nTheta0 = np.zeros((2, 1))\nJ0 = computecost(x, Y, Theta0)\nTheta = gradientdescent(x, Y, Theta0, 0.005, 1500)\nJ = computecost(x, Y, Theta)\npred = x @ Theta\n",
+   "rounds": 2,
+   "usage": {
+    "prompt_tokens": 23998,
+    "completion_tokens": 5666,
+    "calls": 5
+   },
+   "elapsed": 57.84,
+   "flags": [],
+   "instrument_note": null,
+   "api_error": null,
+   "tool_calls": 4,
+   "t": 57.85
+  }
+ ]
+}

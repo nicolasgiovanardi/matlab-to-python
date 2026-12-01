@@ -1,0 +1,1391 @@
+{
+ "mode": "agent",
+ "source": "% Tier 4 - local functions with several outputs: statistics, unit conversion, recursion.\n% Traps: functions defined at the end of the script, [a, b] = f(x) -> tuples, std with N-1.\ndata = [12.5 15.1 9.8 22.4 18.0 13.3 16.7];\n[mu, sigma] = mean_std(data);\n[lo, hi, width] = range_info(data);\nz = zscore_local(data);\ntemps_c = [-40 0 37 100];\ntemps_f = c_to_f(temps_c);\nback = f_to_c(temps_f);\nfib10 = fib(10);\nfib_seq = arrayfun(@fib, 1:10);\n\nfunction [m, s] = mean_std(x)\n  m = mean(x);\n  s = std(x);\nend\n\nfunction [lo, hi, w] = range_info(x)\n  lo = min(x);\n  hi = max(x);\n  w = hi - lo;\nend\n\nfunction z = zscore_local(x)\n  [m, s] = mean_std(x);\n  z = (x - m) / s;\nend\n\nfunction f = c_to_f(c)\n  f = c * 9/5 + 32;\nend\n\nfunction c = f_to_c(f)\n  c = (f - 32) * 5/9;\nend\n\nfunction y = fib(n)\n  if n <= 2\n    y = 1;\n  else\n    y = fib(n-1) + fib(n-2);\n  end\nend\n",
+ "events": [
+  {
+   "stage": "precheck",
+   "round": 0,
+   "t": 0.042
+  },
+  {
+   "stage": "translate",
+   "round": 1,
+   "t": 0.665
+  },
+  {
+   "stage": "run",
+   "round": 1,
+   "python_src": "import numpy as np\n\ndef mean_std(x):\n    m = np.mean(x)\n    s = np.std(x, ddof=1)\n    return m, s\n\ndef range_info(x):\n    lo = np.min(x)\n    hi = np.max(x)\n    w = hi - lo\n    return lo, hi, w\n\ndef zscore_local(x):\n    m, s = mean_std(x)\n    z = (x - m) / s\n    return z\n\ndef c_to_f(c):\n    f = c * 9/5 + 32\n    return f\n\ndef f_to_c(f):\n    c = (f - 32) * 5/9\n    return c\n\ndef fib(n):\n    if n <= 2:\n        y = 1\n    else:\n        y = fib(n-1) + fib(n-2)\n    return y\n\ndata = np.array([12.5, 15.1, 9.8, 22.4, 18.0, 13.3, 16.7])\nmu, sigma = mean_std(data)\nlo, hi, width = range_info(data)\nz = zscore_local(data)\ntemps_c = np.array([-40, 0, 37, 100])\ntemps_f = c_to_f(temps_c)\nback = f_to_c(temps_f)\nfib10 = fib(10)\nfib_seq = np.array([fib(n) for n in range(1, 11)])",
+   "t": 2.55
+  },
+  {
+   "stage": "compare",
+   "round": 1,
+   "matched": 12,
+   "total": 12,
+   "ok": true,
+   "checkpoints_matched": 222,
+   "checkpoints_total": 222,
+   "checkpoints": [
+    {
+     "name": "data",
+     "occurrence": 1,
+     "line": 3,
+     "status": "match"
+    },
+    {
+     "name": "mean_std#1",
+     "occurrence": 1,
+     "line": 16,
+     "status": "match"
+    },
+    {
+     "name": "mean_std#2",
+     "occurrence": 1,
+     "line": 16,
+     "status": "match"
+    },
+    {
+     "name": "mu",
+     "occurrence": 1,
+     "line": 4,
+     "status": "match"
+    },
+    {
+     "name": "sigma",
+     "occurrence": 1,
+     "line": 4,
+     "status": "match"
+    },
+    {
+     "name": "range_info#1",
+     "occurrence": 1,
+     "line": 22,
+     "status": "match"
+    },
+    {
+     "name": "range_info#2",
+     "occurrence": 1,
+     "line": 22,
+     "status": "match"
+    },
+    {
+     "name": "range_info#3",
+     "occurrence": 1,
+     "line": 22,
+     "status": "match"
+    },
+    {
+     "name": "lo",
+     "occurrence": 1,
+     "line": 5,
+     "status": "match"
+    },
+    {
+     "name": "hi",
+     "occurrence": 1,
+     "line": 5,
+     "status": "match"
+    },
+    {
+     "name": "width",
+     "occurrence": 1,
+     "line": 5,
+     "status": "match"
+    },
+    {
+     "name": "mean_std#1",
+     "occurrence": 2,
+     "line": 16,
+     "status": "match"
+    },
+    {
+     "name": "mean_std#2",
+     "occurrence": 2,
+     "line": 16,
+     "status": "match"
+    },
+    {
+     "name": "zscore_local#1",
+     "occurrence": 1,
+     "line": 27,
+     "status": "match"
+    },
+    {
+     "name": "z",
+     "occurrence": 1,
+     "line": 6,
+     "status": "match"
+    },
+    {
+     "name": "temps_c",
+     "occurrence": 1,
+     "line": 7,
+     "status": "match"
+    },
+    {
+     "name": "c_to_f#1",
+     "occurrence": 1,
+     "line": 31,
+     "status": "match"
+    },
+    {
+     "name": "temps_f",
+     "occurrence": 1,
+     "line": 8,
+     "status": "match"
+    },
+    {
+     "name": "f_to_c#1",
+     "occurrence": 1,
+     "line": 35,
+     "status": "match"
+    },
+    {
+     "name": "back",
+     "occurrence": 1,
+     "line": 9,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 1,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 2,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 3,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 4,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 5,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 6,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 7,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 8,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 9,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 10,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 11,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 12,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 13,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 14,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 15,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 16,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 17,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 18,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 19,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 20,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 21,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 22,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 23,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 24,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 25,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 26,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 27,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 28,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 29,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 30,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 31,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 32,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 33,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 34,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 35,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 36,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 37,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 38,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 39,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 40,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 41,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 42,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 43,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 44,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 45,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 46,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 47,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 48,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 49,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 50,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 51,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 52,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 53,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 54,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 55,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 56,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 57,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 58,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 59,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 60,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 61,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 62,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 63,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 64,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 65,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 66,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 67,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 68,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 69,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 70,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 71,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 72,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 73,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 74,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 75,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 76,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 77,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 78,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 79,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 80,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 81,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 82,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 83,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 84,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 85,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 86,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 87,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 88,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 89,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 90,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 91,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 92,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 93,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 94,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 95,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 96,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 97,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 98,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 99,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 100,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 101,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 102,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 103,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 104,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 105,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 106,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 107,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 108,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 109,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib10",
+     "occurrence": 1,
+     "line": 10,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 110,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 111,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 112,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 113,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 114,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 115,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 116,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 117,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 118,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 119,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 120,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 121,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 122,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 123,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 124,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 125,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 126,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 127,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 128,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 129,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 130,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 131,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 132,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 133,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 134,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 135,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 136,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 137,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 138,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 139,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 140,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 141,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 142,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 143,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 144,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 145,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 146,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 147,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 148,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 149,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 150,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 151,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 152,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 153,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 154,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 155,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 156,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 157,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 158,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 159,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 160,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 161,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 162,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 163,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 164,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 165,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 166,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 167,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 168,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 169,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 170,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 171,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 172,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 173,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 174,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 175,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 176,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 177,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 178,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 179,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 180,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 181,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 182,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 183,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 184,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 185,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 186,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 187,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 188,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 189,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 190,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 191,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 192,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 193,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 194,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 195,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 196,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 197,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 198,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 199,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib#1",
+     "occurrence": 200,
+     "line": 43,
+     "status": "match"
+    },
+    {
+     "name": "fib_seq",
+     "occurrence": 1,
+     "line": 11,
+     "status": "match"
+    }
+   ],
+   "final_mismatches": [],
+   "divergence": null,
+   "t": 2.717
+  },
+  {
+   "stage": "verdict",
+   "round": 0,
+   "verdict": "verified",
+   "matched": 12,
+   "total": 12,
+   "checkpoints_matched": 222,
+   "checkpoints_total": 222,
+   "message": "All 222 checkpoints and 12 final variables match (round 1).",
+   "best_python": "import numpy as np\n\ndef mean_std(x):\n    m = np.mean(x)\n    s = np.std(x, ddof=1)\n    return m, s\n\ndef range_info(x):\n    lo = np.min(x)\n    hi = np.max(x)\n    w = hi - lo\n    return lo, hi, w\n\ndef zscore_local(x):\n    m, s = mean_std(x)\n    z = (x - m) / s\n    return z\n\ndef c_to_f(c):\n    f = c * 9/5 + 32\n    return f\n\ndef f_to_c(f):\n    c = (f - 32) * 5/9\n    return c\n\ndef fib(n):\n    if n <= 2:\n        y = 1\n    else:\n        y = fib(n-1) + fib(n-2)\n    return y\n\ndata = np.array([12.5, 15.1, 9.8, 22.4, 18.0, 13.3, 16.7])\nmu, sigma = mean_std(data)\nlo, hi, width = range_info(data)\nz = zscore_local(data)\ntemps_c = np.array([-40, 0, 37, 100])\ntemps_f = c_to_f(temps_c)\nback = f_to_c(temps_f)\nfib10 = fib(10)\nfib_seq = np.array([fib(n) for n in range(1, 11)])",
+   "rounds": 1,
+   "usage": {
+    "prompt_tokens": 1258,
+    "completion_tokens": 333,
+    "calls": 1
+   },
+   "elapsed": 2.67,
+   "flags": [],
+   "instrument_note": null,
+   "api_error": null,
+   "tool_calls": 0,
+   "t": 2.717
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+import numpy as np
+
+v = np.array([0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0])
+T = np.array([20.1, 24.9, 31.2, 38.8, 47.9, 58.1, 70.2, 83.8, 99.1])
+p1 = np.polyfit(v, T, 1)
+p2 = np.polyfit(v, T, 2)
+vq = np.arange(0, 4 + 0.125, 0.25)
+T_fit = np.polyval(p2, vq)
+T_lin = np.interp(vq, v, T)
+T_at = np.interp([0.75, 2.2, 3.9], v, T)
+resid = T - np.polyval(p2, v)
+sse = np.sum(resid**2)
+area = np.trapezoid(T, v)
+area_fit = np.trapezoid(T_fit, vq)
+dTdv = np.diff(T) / np.diff(v)
+ppd = np.polyder(p2)
+roots_q = np.roots([1, -3, 2])

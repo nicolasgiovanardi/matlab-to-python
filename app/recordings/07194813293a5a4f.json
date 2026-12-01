@@ -1,0 +1,412 @@
+{
+ "mode": "agent",
+ "source": "% Tier 4 - structs, struct arrays and cell arrays: a small sensor registry.\n% Traps: nested structs -> dicts, [fleet.gain] gathering, cellfun with 'UniformOutput', false, {} vs ().\nsensor.name = 'thermo_A';\nsensor.unit = 'degC';\nsensor.readings = [21.3 21.7 22.1];\nsensor.meta.site = 'lab1';\nsensor.meta.channel = 3;\nfleet(1).id = 101;\nfleet(1).gain = 1.02;\nfleet(2).id = 102;\nfleet(2).gain = 0.98;\nfleet(3).id = 103;\nfleet(3).gain = 1.10;\ngains = [fleet.gain];\nids = [fleet.id];\nlabels = {'alpha', 'beta', 'gamma'};\nlens = cellfun(@length, labels);\nupper_labels = cellfun(@upper, labels, 'UniformOutput', false);\nmixed = {1, 'two', [3 4 5]};\nn_mixed = numel(mixed);\nthird = mixed{3};\nsensor.mean_reading = mean(sensor.readings);\nfn = fieldnames(sensor);\nhas_unit = isfield(sensor, 'unit');\n",
+ "events": [
+  {
+   "stage": "precheck",
+   "round": 0,
+   "t": 0.014
+  },
+  {
+   "stage": "translate",
+   "round": 1,
+   "t": 0.154
+  },
+  {
+   "stage": "run",
+   "round": 1,
+   "python_src": "import numpy as np\n\n# Tier 4 - structs, struct arrays and cell arrays: a small sensor registry.\n# Traps: nested structs -> dicts, [fleet.gain] gathering, cellfun with 'UniformOutput', false, {} vs ().\nsensor = {}\nsensor['name'] = 'thermo_A'\nsensor['unit'] = 'degC'\nsensor['readings'] = np.array([21.3, 21.7, 22.1])\nsensor['meta'] = {}\nsensor['meta']['site'] = 'lab1'\nsensor['meta']['channel'] = 3\nfleet = [{} for _ in range(3)]\nfleet[0]['id'] = 101\nfleet[0]['gain'] = 1.02\nfleet[1]['id'] = 102\nfleet[1]['gain'] = 0.98\nfleet[2]['id'] = 103\nfleet[2]['gain'] = 1.10\ngains = np.array([f['gain'] for f in fleet])\nids = np.array([f['id'] for f in fleet])\nlabels = ['alpha', 'beta', 'gamma']\nlens = np.array([len(label) for label in labels])\nupper_labels = [label.upper() for label in labels]\nmixed = [1, 'two', np.array([3, 4, 5])]\nn_mixed = len(mixed)\nthird = mixed[2]\nsensor['mean_reading'] = np.mean(sensor['readings'])\nfn = list(sensor.keys())\nhas_unit = 'unit' in sensor",
+   "t": 2.503
+  },
+  {
+   "stage": "compare",
+   "round": 1,
+   "matched": 12,
+   "total": 12,
+   "ok": false,
+   "checkpoints_matched": 17,
+   "checkpoints_total": 22,
+   "checkpoints": [
+    {
+     "name": "sensor",
+     "occurrence": 1,
+     "line": 3,
+     "status": "match"
+    },
+    {
+     "name": "sensor",
+     "occurrence": 2,
+     "line": 4,
+     "status": "match"
+    },
+    {
+     "name": "sensor",
+     "occurrence": 3,
+     "line": 5,
+     "status": "match"
+    },
+    {
+     "name": "sensor",
+     "occurrence": 4,
+     "line": 6,
+     "status": "match"
+    },
+    {
+     "name": "sensor",
+     "occurrence": 5,
+     "line": 7,
+     "status": "match"
+    },
+    {
+     "name": "fleet",
+     "occurrence": 1,
+     "line": 8,
+     "status": "mismatch"
+    },
+    {
+     "name": "fleet",
+     "occurrence": 2,
+     "line": 9,
+     "status": "mismatch"
+    },
+    {
+     "name": "fleet",
+     "occurrence": 3,
+     "line": 10,
+     "status": "mismatch"
+    },
+    {
+     "name": "fleet",
+     "occurrence": 4,
+     "line": 11,
+     "status": "mismatch"
+    },
+    {
+     "name": "fleet",
+     "occurrence": 5,
+     "line": 12,
+     "status": "mismatch"
+    },
+    {
+     "name": "fleet",
+     "occurrence": 6,
+     "line": 13,
+     "status": "match"
+    },
+    {
+     "name": "gains",
+     "occurrence": 1,
+     "line": 14,
+     "status": "match"
+    },
+    {
+     "name": "ids",
+     "occurrence": 1,
+     "line": 15,
+     "status": "match"
+    },
+    {
+     "name": "labels",
+     "occurrence": 1,
+     "line": 16,
+     "status": "match"
+    },
+    {
+     "name": "lens",
+     "occurrence": 1,
+     "line": 17,
+     "status": "match"
+    },
+    {
+     "name": "upper_labels",
+     "occurrence": 1,
+     "line": 18,
+     "status": "match"
+    },
+    {
+     "name": "mixed",
+     "occurrence": 1,
+     "line": 19,
+     "status": "match"
+    },
+    {
+     "name": "n_mixed",
+     "occurrence": 1,
+     "line": 20,
+     "status": "match"
+    },
+    {
+     "name": "third",
+     "occurrence": 1,
+     "line": 21,
+     "status": "match"
+    },
+    {
+     "name": "sensor",
+     "occurrence": 6,
+     "line": 22,
+     "status": "match"
+    },
+    {
+     "name": "fn",
+     "occurrence": 1,
+     "line": 23,
+     "status": "match"
+    },
+    {
+     "name": "has_unit",
+     "occurrence": 1,
+     "line": 24,
+     "status": "match"
+    }
+   ],
+   "final_mismatches": [],
+   "divergence": "Checkpoints matched: 17/22 (in MATLAB execution order).\nFirst divergence: variable 'fleet' (1st assignment), after MATLAB line 8: `fleet(1).id = 101;`\n  fleet: type (expected struct/dict{id}, got cell/list(len=3))\nEverything before it matched: sensor\n4 later checkpoint(s) also don't match (often a consequence of this one).",
+   "t": 2.633
+  },
+  {
+   "stage": "retry",
+   "round": 2,
+   "feedback": "Checkpoints matched: 17/22 (in MATLAB execution order).\nFirst divergence: variable 'fleet' (1st assignment), after MATLAB line 8: `fleet(1).id = 101;`\n  fleet: type (expected struct/dict{id}, got cell/list(len=3))\nEverything before it matched: sensor\n4 later checkpoint(s) also don't match (often a consequence of this one).",
+   "t": 2.633
+  },
+  {
+   "stage": "repair",
+   "round": 2,
+   "tool": "get_expected_value",
+   "args": "{'name': 'fleet', 'occurrence': 1}",
+   "t": 13.654
+  },
+  {
+   "stage": "repair",
+   "round": 2,
+   "tool": "run_python_snippet",
+   "args": "{'code': 'print(type(fleet), len(fleet), fleet)', 'prelude_lines': 12}",
+   "t": 13.785
+  },
+  {
+   "stage": "repair",
+   "round": 2,
+   "tool": "get_expected_value",
+   "args": "{'name': 'fleet', 'occurrence': 2}",
+   "t": 27.739
+  },
+  {
+   "stage": "repair",
+   "round": 2,
+   "tool": "get_expected_value",
+   "args": "{'name': 'fleet', 'occurrence': 3}",
+   "t": 27.739
+  },
+  {
+   "stage": "repair",
+   "round": 2,
+   "tool": "get_expected_value",
+   "args": "{'name': 'fleet', 'occurrence': 4}",
+   "t": 27.74
+  },
+  {
+   "stage": "repair",
+   "round": 2,
+   "tool": "get_expected_value",
+   "args": "{'name': 'fleet', 'occurrence': 6}",
+   "t": 27.741
+  },
+  {
+   "stage": "repair",
+   "round": 2,
+   "tool": "get_expected_value",
+   "args": "{'name': 'gains'}",
+   "t": 40.09
+  },
+  {
+   "stage": "repair",
+   "round": 2,
+   "tool": "submit_fix",
+   "args": "{'diagnosis': \"The translation preallocated fleet as a 3-element list of empty dicts, but MATLAB starts with a 1x1 struct and expands it on fleet(2)/fleet(3), filling the missing gain field with []. S",
+   "t": 76.162
+  },
+  {
+   "stage": "diagnosis",
+   "round": 2,
+   "diagnosis": "The translation preallocated fleet as a 3-element list of empty dicts, but MATLAB starts with a 1x1 struct and expands it on fleet(2)/fleet(3), filling the missing gain field with []. Start fleet as a single dict and expand it with {'id': ..., 'gain': np.array([])} so each checkpoint matches.",
+   "submitted": true,
+   "t": 76.162
+  },
+  {
+   "stage": "run",
+   "round": 2,
+   "python_src": "import numpy as np\n\n# Tier 4 - structs, struct arrays and cell arrays: a small sensor registry.\n# Traps: nested structs -> dicts, [fleet.gain] gathering, cellfun with 'UniformOutput', false, {} vs ().\nsensor = {}\nsensor['name'] = 'thermo_A'\nsensor['unit'] = 'degC'\nsensor['readings'] = np.array([21.3, 21.7, 22.1])\nsensor['meta'] = {}\nsensor['meta']['site'] = 'lab1'\nsensor['meta']['channel'] = 3\nfleet = {'id': 101}\nfleet['gain'] = 1.02\nfleet = [fleet, {'id': 102, 'gain': np.array([])}]\nfleet[1]['gain'] = 0.98\nfleet = fleet + [{'id': 103, 'gain': np.array([])}]\nfleet[2]['gain'] = 1.10\ngains = np.array([f['gain'] for f in fleet])\nids = np.array([f['id'] for f in fleet])\nlabels = ['alpha', 'beta', 'gamma']\nlens = np.array([len(label) for label in labels])\nupper_labels = [label.upper() for label in labels]\nmixed = [1, 'two', np.array([3, 4, 5])]\nn_mixed = len(mixed)\nthird = mixed[2]\nsensor['mean_reading'] = np.mean(sensor['readings'])\nfn = list(sensor.keys())\nhas_unit = 'unit' in sensor",
+   "t": 76.162
+  },
+  {
+   "stage": "compare",
+   "round": 2,
+   "matched": 12,
+   "total": 12,
+   "ok": true,
+   "checkpoints_matched": 22,
+   "checkpoints_total": 22,
+   "checkpoints": [
+    {
+     "name": "sensor",
+     "occurrence": 1,
+     "line": 3,
+     "status": "match"
+    },
+    {
+     "name": "sensor",
+     "occurrence": 2,
+     "line": 4,
+     "status": "match"
+    },
+    {
+     "name": "sensor",
+     "occurrence": 3,
+     "line": 5,
+     "status": "match"
+    },
+    {
+     "name": "sensor",
+     "occurrence": 4,
+     "line": 6,
+     "status": "match"
+    },
+    {
+     "name": "sensor",
+     "occurrence": 5,
+     "line": 7,
+     "status": "match"
+    },
+    {
+     "name": "fleet",
+     "occurrence": 1,
+     "line": 8,
+     "status": "match"
+    },
+    {
+     "name": "fleet",
+     "occurrence": 2,
+     "line": 9,
+     "status": "match"
+    },
+    {
+     "name": "fleet",
+     "occurrence": 3,
+     "line": 10,
+     "status": "match"
+    },
+    {
+     "name": "fleet",
+     "occurrence": 4,
+     "line": 11,
+     "status": "match"
+    },
+    {
+     "name": "fleet",
+     "occurrence": 5,
+     "line": 12,
+     "status": "match"
+    },
+    {
+     "name": "fleet",
+     "occurrence": 6,
+     "line": 13,
+     "status": "match"
+    },
+    {
+     "name": "gains",
+     "occurrence": 1,
+     "line": 14,
+     "status": "match"
+    },
+    {
+     "name": "ids",
+     "occurrence": 1,
+     "line": 15,
+     "status": "match"
+    },
+    {
+     "name": "labels",
+     "occurrence": 1,
+     "line": 16,
+     "status": "match"
+    },
+    {
+     "name": "lens",
+     "occurrence": 1,
+     "line": 17,
+     "status": "match"
+    },
+    {
+     "name": "upper_labels",
+     "occurrence": 1,
+     "line": 18,
+     "status": "match"
+    },
+    {
+     "name": "mixed",
+     "occurrence": 1,
+     "line": 19,
+     "status": "match"
+    },
+    {
+     "name": "n_mixed",
+     "occurrence": 1,
+     "line": 20,
+     "status": "match"
+    },
+    {
+     "name": "third",
+     "occurrence": 1,
+     "line": 21,
+     "status": "match"
+    },
+    {
+     "name": "sensor",
+     "occurrence": 6,
+     "line": 22,
+     "status": "match"
+    },
+    {
+     "name": "fn",
+     "occurrence": 1,
+     "line": 23,
+     "status": "match"
+    },
+    {
+     "name": "has_unit",
+     "occurrence": 1,
+     "line": 24,
+     "status": "match"
+    }
+   ],
+   "final_mismatches": [],
+   "divergence": null,
+   "t": 76.237
+  },
+  {
+   "stage": "verdict",
+   "round": 0,
+   "verdict": "verified",
+   "matched": 12,
+   "total": 12,
+   "checkpoints_matched": 22,
+   "checkpoints_total": 22,
+   "message": "All 22 checkpoints and 12 final variables match (round 2).",
+   "best_python": "import numpy as np\n\n# Tier 4 - structs, struct arrays and cell arrays: a small sensor registry.\n# Traps: nested structs -> dicts, [fleet.gain] gathering, cellfun with 'UniformOutput', false, {} vs ().\nsensor = {}\nsensor['name'] = 'thermo_A'\nsensor['unit'] = 'degC'\nsensor['readings'] = np.array([21.3, 21.7, 22.1])\nsensor['meta'] = {}\nsensor['meta']['site'] = 'lab1'\nsensor['meta']['channel'] = 3\nfleet = {'id': 101}\nfleet['gain'] = 1.02\nfleet = [fleet, {'id': 102, 'gain': np.array([])}]\nfleet[1]['gain'] = 0.98\nfleet = fleet + [{'id': 103, 'gain': np.array([])}]\nfleet[2]['gain'] = 1.10\ngains = np.array([f['gain'] for f in fleet])\nids = np.array([f['id'] for f in fleet])\nlabels = ['alpha', 'beta', 'gamma']\nlens = np.array([len(label) for label in labels])\nupper_labels = [label.upper() for label in labels]\nmixed = [1, 'two', np.array([3, 4, 5])]\nn_mixed = len(mixed)\nthird = mixed[2]\nsensor['mean_reading'] = np.mean(sensor['readings'])\nfn = list(sensor.keys())\nhas_unit = 'unit' in sensor",
+   "rounds": 2,
+   "usage": {
+    "prompt_tokens": 17887,
+    "completion_tokens": 6953,
+    "calls": 5
+   },
+   "elapsed": 76.22,
+   "flags": [],
+   "instrument_note": null,
+   "api_error": null,
+   "tool_calls": 8,
+   "t": 76.237
+  }
+ ]
+}

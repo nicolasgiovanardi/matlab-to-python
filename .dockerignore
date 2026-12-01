@@ -1,0 +1,13 @@
+.env*
+!.env.example
+.claude
+.venv
+results
+.octave-tracking
+.superpowers
+__pycache__
+.pytest_cache
+*.mat
+*.pkl
+.git
+.vscode

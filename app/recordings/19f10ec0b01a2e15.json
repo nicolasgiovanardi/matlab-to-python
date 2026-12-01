@@ -1,0 +1,253 @@
+{
+ "mode": "agent",
+ "source": "% Tier 2 - column-major memory layout: reshape, (:), linear indexing, permute.\n% Traps: every one of these silently gives different numbers with row-major (C-order) numpy.\nA = reshape(1:12, 3, 4);\nB = reshape(A, 2, 6);\na_col = A(:);\na_row = A(:)';\nlin7 = A(7);\nA(5) = -1;\nC = reshape(A', 1, []);\nD = permute(reshape(1:24, 2, 3, 4), [2 1 3]);\nd_slice = D(:, :, 2);\nS = sum(reshape(1:12, 4, 3));\nblocks = reshape(1:16, 4, 4);\nblock_means = mean(reshape(blocks, 2, []), 1);\n",
+ "events": [
+  {
+   "stage": "precheck",
+   "round": 0,
+   "t": 0.013
+  },
+  {
+   "stage": "translate",
+   "round": 1,
+   "t": 0.208
+  },
+  {
+   "stage": "run",
+   "round": 1,
+   "python_src": "import numpy as np\n\n# Tier 2 - column-major memory layout: reshape, (:), linear indexing, permute.\n# Traps: every one of these silently gives different numbers with row-major (C-order) numpy.\nA = np.reshape(np.arange(1, 13), (3, 4), order='F')\nB = np.reshape(A, (2, 6), order='F')\na_col = A.flatten(order='F')\na_row = A.flatten(order='F').reshape(1, -1)\nlin7 = A.flatten(order='F')[6]\nA.flatten(order='F')[4] = -1\nC = A.T.flatten(order='F').reshape(1, -1)\nD = np.reshape(np.arange(1, 25), (2, 3, 4), order='F')\nD = np.transpose(D, (1, 0, 2))\nd_slice = D[:, :, 1]\nS = np.sum(np.reshape(np.arange(1, 13), (4, 3), order='F'), axis=0)\nblocks = np.reshape(np.arange(1, 17), (4, 4), order='F')\nblock_means = np.mean(np.reshape(blocks, (2, -1), order='F'), axis=0)",
+   "t": 1.759
+  },
+  {
+   "stage": "compare",
+   "round": 1,
+   "matched": 9,
+   "total": 11,
+   "ok": false,
+   "checkpoints_matched": 10,
+   "checkpoints_total": 12,
+   "checkpoints": [
+    {
+     "name": "A",
+     "occurrence": 1,
+     "line": 3,
+     "status": "match"
+    },
+    {
+     "name": "B",
+     "occurrence": 1,
+     "line": 4,
+     "status": "match"
+    },
+    {
+     "name": "a_col",
+     "occurrence": 1,
+     "line": 5,
+     "status": "match"
+    },
+    {
+     "name": "a_row",
+     "occurrence": 1,
+     "line": 6,
+     "status": "match"
+    },
+    {
+     "name": "lin7",
+     "occurrence": 1,
+     "line": 7,
+     "status": "match"
+    },
+    {
+     "name": "A",
+     "occurrence": 2,
+     "line": 8,
+     "status": "mismatch"
+    },
+    {
+     "name": "C",
+     "occurrence": 1,
+     "line": 9,
+     "status": "mismatch"
+    },
+    {
+     "name": "D",
+     "occurrence": 1,
+     "line": 10,
+     "status": "match"
+    },
+    {
+     "name": "d_slice",
+     "occurrence": 1,
+     "line": 11,
+     "status": "match"
+    },
+    {
+     "name": "S",
+     "occurrence": 1,
+     "line": 12,
+     "status": "match"
+    },
+    {
+     "name": "blocks",
+     "occurrence": 1,
+     "line": 13,
+     "status": "match"
+    },
+    {
+     "name": "block_means",
+     "occurrence": 1,
+     "line": 14,
+     "status": "match"
+    }
+   ],
+   "final_mismatches": [
+    "A",
+    "C"
+   ],
+   "divergence": "Checkpoints matched: 10/12 (in MATLAB execution order).\nFirst divergence: variable 'A' (2nd assignment), after MATLAB line 8: `A(5) = -1;`\n  A: value (expected float64 (3, 4), got int64 (3, 4)); first differing index (1, 1) (0-based); max abs err 6, max rel err 6; at (1, 1): expected -1. got 5.\nEverything before it matched: A, B, a_col, a_row, lin7\n1 later checkpoint(s) also don't match (often a consequence of this one).\n\nFinal variables: Matched 9/11 MATLAB variables.\nMatching: B, D, S, a_col, a_row, block_means, blocks, d_slice, lin7\nMismatches:\n- A: value (expected float64 (3, 4), got int64 (3, 4)); first differing index (1, 1) (0-based); max abs err 6, max rel err 6; at (1, 1): expected -1. got 5.\n- C: value (expected float64 (12,), got int64 (1, 12)); first differing index (5,) (0-based); max abs err 6, max rel err 6; at (5,): expected -1. got 5.",
+   "t": 1.892
+  },
+  {
+   "stage": "retry",
+   "round": 2,
+   "feedback": "Checkpoints matched: 10/12 (in MATLAB execution order).\nFirst divergence: variable 'A' (2nd assignment), after MATLAB line 8: `A(5) = -1;`\n  A: value (expected float64 (3, 4), got int64 (3, 4)); first differing index (1, 1) (0-based); max abs err 6, max rel err 6; at (1, 1): expected -1. got 5.\nEverything before it matched: A, B, a_col, a_row, lin7\n1 later checkpoint(s) also don't match (often a consequence of this one).\n\nFinal variables: Matched 9/11 MATLAB variables.\nMatching: B, D, S, a_col, a_row, block_means, blocks, d_slice, lin7\nMismatches:\n- A: value (expected float64 (3, 4), got int64 (3, 4)); first differing index (1, 1) (0-based); max abs err 6, max rel err 6; at (1, 1): expected -1. got 5.\n- C: value (expected float64 (12,), got int64 (1, 12)); first differing index (5,) (0-based); max abs err 6, max rel err 6; at (5,): expected -1. got 5.",
+   "t": 1.892
+  },
+  {
+   "stage": "repair",
+   "round": 2,
+   "tool": "submit_fix",
+   "args": "{'diagnosis': \"The linear-index assignment `A(5) = -1` was written to a temporary flattened copy instead of `A` itself, and MATLAB's `1:12` is double precision while `np.arange` produced int64. Also `",
+   "t": 45.152
+  },
+  {
+   "stage": "repair",
+   "round": 2,
+   "tool": "submit_fix",
+   "args": "{'diagnosis': \"B was a view sharing memory with A, so the later in-place `A(5) = -1` also changed B. MATLAB's `reshape` produces an independent array here, so B must be copied.\", 'python_source': \"imp",
+   "t": 66.873
+  },
+  {
+   "stage": "diagnosis",
+   "round": 2,
+   "diagnosis": "B was a view sharing memory with A, so the later in-place `A(5) = -1` also changed B. MATLAB's `reshape` produces an independent array here, so B must be copied.",
+   "submitted": true,
+   "t": 66.873
+  },
+  {
+   "stage": "run",
+   "round": 2,
+   "python_src": "import numpy as np\n\n# Tier 2 - column-major memory layout: reshape, (:), linear indexing, permute.\n# Traps: every one of these silently gives different numbers with row-major (C-order) numpy.\nA = np.reshape(np.arange(1, 13, dtype=float), (3, 4), order='F')\nB = np.reshape(A, (2, 6), order='F').copy()\na_col = A.flatten(order='F')\na_row = A.flatten(order='F').reshape(1, -1)\nlin7 = A.flatten(order='F')[6]\nA[np.unravel_index(4, A.shape, order='F')] = -1\nC = A.T.flatten(order='F')\nD = np.reshape(np.arange(1, 25, dtype=float), (2, 3, 4), order='F')\nD = np.transpose(D, (1, 0, 2))\nd_slice = D[:, :, 1]\nS = np.sum(np.reshape(np.arange(1, 13, dtype=float), (4, 3), order='F'), axis=0)\nblocks = np.reshape(np.arange(1, 17, dtype=float), (4, 4), order='F')\nblock_means = np.mean(np.reshape(blocks, (2, -1), order='F'), axis=0)",
+   "t": 66.873
+  },
+  {
+   "stage": "compare",
+   "round": 2,
+   "matched": 11,
+   "total": 11,
+   "ok": true,
+   "checkpoints_matched": 12,
+   "checkpoints_total": 12,
+   "checkpoints": [
+    {
+     "name": "A",
+     "occurrence": 1,
+     "line": 3,
+     "status": "match"
+    },
+    {
+     "name": "B",
+     "occurrence": 1,
+     "line": 4,
+     "status": "match"
+    },
+    {
+     "name": "a_col",
+     "occurrence": 1,
+     "line": 5,
+     "status": "match"
+    },
+    {
+     "name": "a_row",
+     "occurrence": 1,
+     "line": 6,
+     "status": "match"
+    },
+    {
+     "name": "lin7",
+     "occurrence": 1,
+     "line": 7,
+     "status": "match"
+    },
+    {
+     "name": "A",
+     "occurrence": 2,
+     "line": 8,
+     "status": "match"
+    },
+    {
+     "name": "C",
+     "occurrence": 1,
+     "line": 9,
+     "status": "match"
+    },
+    {
+     "name": "D",
+     "occurrence": 1,
+     "line": 10,
+     "status": "match"
+    },
+    {
+     "name": "d_slice",
+     "occurrence": 1,
+     "line": 11,
+     "status": "match"
+    },
+    {
+     "name": "S",
+     "occurrence": 1,
+     "line": 12,
+     "status": "match"
+    },
+    {
+     "name": "blocks",
+     "occurrence": 1,
+     "line": 13,
+     "status": "match"
+    },
+    {
+     "name": "block_means",
+     "occurrence": 1,
+     "line": 14,
+     "status": "match"
+    }
+   ],
+   "final_mismatches": [],
+   "divergence": null,
+   "t": 66.997
+  },
+  {
+   "stage": "verdict",
+   "round": 0,
+   "verdict": "verified",
+   "matched": 11,
+   "total": 11,
+   "checkpoints_matched": 12,
+   "checkpoints_total": 12,
+   "message": "All 12 checkpoints and 11 final variables match (round 2).",
+   "best_python": "import numpy as np\n\n# Tier 2 - column-major memory layout: reshape, (:), linear indexing, permute.\n# Traps: every one of these silently gives different numbers with row-major (C-order) numpy.\nA = np.reshape(np.arange(1, 13, dtype=float), (3, 4), order='F')\nB = np.reshape(A, (2, 6), order='F').copy()\na_col = A.flatten(order='F')\na_row = A.flatten(order='F').reshape(1, -1)\nlin7 = A.flatten(order='F')[6]\nA[np.unravel_index(4, A.shape, order='F')] = -1\nC = A.T.flatten(order='F')\nD = np.reshape(np.arange(1, 25, dtype=float), (2, 3, 4), order='F')\nD = np.transpose(D, (1, 0, 2))\nd_slice = D[:, :, 1]\nS = np.sum(np.reshape(np.arange(1, 13, dtype=float), (4, 3), order='F'), axis=0)\nblocks = np.reshape(np.arange(1, 17, dtype=float), (4, 4), order='F')\nblock_means = np.mean(np.reshape(blocks, (2, -1), order='F'), axis=0)",
+   "rounds": 2,
+   "usage": {
+    "prompt_tokens": 8044,
+    "completion_tokens": 3038,
+    "calls": 3
+   },
+   "elapsed": 66.98,
+   "flags": [],
+   "instrument_note": null,
+   "api_error": null,
+   "tool_calls": 2,
+   "t": 66.997
+  }
+ ]
+}

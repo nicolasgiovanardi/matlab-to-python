@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MATLAB to Python, checked</title>
+  <meta name="description" content="Got MATLAB code from class? Get a Python version, and proof that it computes the same numbers, line by line, against GNU Octave.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1><span>Your course is in MATLAB.</span> <span>You'd rather work in Python.</span></h1>
+      <p class="lede">A chatbot gives you Python that looks right. This gives you Python that's proven right: every value is checked against GNU&nbsp;Octave, and if one is off, an agent finds the line and fixes it.</p>
+    </div>
+    <form class="controls" id="controls">
+      <label class="field">
+        <span>Try a lab script</span>
+        <select id="example"><option value="">Choose one…</option></select>
+      </label>
+      <label class="button secondary" for="upload">Open my .m file</label>
+      <input type="file" id="upload" accept=".m,text/plain" hidden>
+      <button type="submit" class="button primary" id="go">Translate and check</button>
+    </form>
+  </header>
+
+  <ol class="stages" id="stages" aria-label="Progress">
+    <li data-stage="precheck">Run in Octave</li>
+    <li data-stage="translate">Translate</li>
+    <li data-stage="run">Run both</li>
+    <li data-stage="compare">Compare</li>
+    <li data-stage="repair">Fix <span id="round-counter"></span></li>
+    <li data-stage="verdict">Result</li>
+  </ol>
+  <p class="status-line" id="status-line" role="status" aria-live="polite">Pick a lab script or paste your own, then translate and check.</p>
+
+  <main class="workbench">
+    <section class="pane" aria-labelledby="matlab-title">
+      <div class="pane-head">
+        <h2 id="matlab-title">Your MATLAB</h2>
+        <span class="pane-note" id="matlab-note">Edit freely, up to 300 lines</span>
+      </div>
+      <div class="editor" id="editor">
+        <div class="gutter" id="gutter" aria-hidden="true"></div>
+        <textarea id="matlab" spellcheck="false" wrap="off" aria-label="MATLAB source"
+          placeholder="% Paste the script from class here, or pick a lab script above."></textarea>
+        <div class="callout" id="callout" hidden></div>
+      </div>
+    </section>
+
+    <section class="pane" aria-labelledby="python-title">
+      <div class="pane-head">
+        <h2 id="python-title">Your Python</h2>
+        <div class="rounds" id="rounds" role="tablist" aria-label="Attempts"></div>
+      </div>
+      <div class="code-view" id="python" tabindex="0" aria-label="Python translation">
+        <p class="empty">The Python version shows up here. If it needs fixing, each attempt gets a tab and the lines that changed are marked.</p>
+      </div>
+    </section>
+  </main>
+
+  <section class="verdict idle" id="verdict" aria-live="polite">
+    <div class="verdict-main">
+      <p class="verdict-word" id="verdict-word">No result yet</p>
+      <p class="verdict-detail" id="verdict-detail">Run a script to see whether the Python computes the same numbers.</p>
+    </div>
+    <div class="verdict-actions">
+      <button class="button secondary" id="download-py" type="button">Download the .py</button>
+      <button class="button secondary" id="download-report" type="button">Download the report</button>
+    </div>
+  </section>
+
+  <div class="lower">
+    <section class="checkpoints" aria-labelledby="ck-title">
+      <div class="pane-head">
+        <h2 id="ck-title">Line-by-line check</h2>
+        <span class="pane-note" id="ck-summary">Every variable, each time it's assigned</span>
+      </div>
+      <table id="ck-table">
+        <thead><tr><th scope="col">Variable</th><th scope="col">Assignment</th><th scope="col">MATLAB line</th><th scope="col">Status</th></tr></thead>
+        <tbody id="ck-body"><tr class="placeholder"><td colspan="4">The check appears after the first run. Click a row to jump to its line.</td></tr></tbody>
+      </table>
+    </section>
+
+    <section class="agent" aria-labelledby="agent-title">
+      <div class="pane-head">
+        <h2 id="agent-title">What the agent did</h2>
+      </div>
+      <ol class="log" id="log"><li class="placeholder">Each step of the translation and any fixes are listed here.</li></ol>
+    </section>
+  </div>
+
+  <section class="how" aria-labelledby="how-title">
+    <h2 id="how-title">How the check works</h2>
+    <ol>
+      <li><strong>Your script runs in GNU Octave first.</strong> Octave is the free MATLAB clone. If it can't run your script, there is nothing to compare against, so nothing gets translated.</li>
+      <li><strong>Codestral writes the Python.</strong> It uses NumPy and SciPy, and keeps your variable names so you can still find your way around.</li>
+      <li><strong>Both programs run with checkpoints.</strong> The tool, not the AI, records every variable after each line and every value your functions return.</li>
+      <li><strong>The values are compared.</strong> Checked means every recorded value and every final variable matches, to about six significant digits.</li>
+      <li><strong>Wrong values get fixed.</strong> At the first line that differs, an agent reads both programs, looks at what MATLAB computed, tests ideas in Python, and submits a fix. The fix is re-checked before it is kept.</li>
+    </ol>
+    <p class="limits">Won't work with Simulink, classdef, GUIs or toolboxes Octave doesn't have. Plots are translated but not compared. Using it on coursework? Check your course's rules first. It's built for porting and understanding code, not for handing in work that isn't yours.</p>
+  </section>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

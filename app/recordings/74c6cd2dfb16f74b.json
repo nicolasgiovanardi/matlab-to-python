@@ -1,0 +1,315 @@
+{
+ "mode": "agent",
+ "source": "% Tier 2 - logical indexing and find: thresholding a measurement series.\n% Traps: find returns 1-based indices, find(...,n,'last'), [r,c]=find and A(mask) use column-major order.\nv = [3 -1 4 1 -5 9 2 -6 5 3 5 -8];\npos_mask = v > 0;\npos = v(pos_mask);\nn_neg = sum(v < 0);\nidx_big = find(v > 4);\nfirst_neg = find(v < 0, 1);\nlast_two_neg = find(v < 0, 2, 'last');\nclipped = v;\nclipped(clipped < -2) = -2;\nA = [1 0 3; 0 5 0; 7 0 9];\n[r, c] = find(A);\nlin = find(A > 2);\nvals = A(A > 2);\nany_neg = any(v < 0);\nall_small = all(abs(v) < 10);\ncount_between = nnz(v >= 2 & v <= 5);\n",
+ "events": [
+  {
+   "stage": "precheck",
+   "round": 0,
+   "t": 0.013
+  },
+  {
+   "stage": "translate",
+   "round": 1,
+   "t": 0.257
+  },
+  {
+   "stage": "run",
+   "round": 1,
+   "python_src": "import numpy as np\nfrom mmrand import rand, randn, randi, randperm, rng\n\n# Tier 2 - logical indexing and find: thresholding a measurement series.\n# Traps: find returns 1-based indices, find(...,n,'last'), [r,c]=find and A(mask) use column-major order.\nv = np.array([3, -1, 4, 1, -5, 9, 2, -6, 5, 3, 5, -8])\npos_mask = v > 0\npos = v[pos_mask]\nn_neg = np.sum(v < 0)\nidx_big = np.where(v > 4)[0] + 1\nfirst_neg = np.where(v < 0)[0][0] + 1\nlast_two_neg = np.where(v < 0)[0][-2:] + 1\nclipped = v.copy()\nclipped[clipped < -2] = -2\nA = np.array([[1, 0, 3], [0, 5, 0], [7, 0, 9]])\nr, c = np.where(A)\nlin = np.where(A > 2)[0] + 1\nvals = A[A > 2]\nany_neg = np.any(v < 0)\nall_small = np.all(np.abs(v) < 10)\ncount_between = np.sum((v >= 2) & (v <= 5))",
+   "t": 2.207
+  },
+  {
+   "stage": "compare",
+   "round": 1,
+   "matched": 12,
+   "total": 16,
+   "ok": false,
+   "checkpoints_matched": 13,
+   "checkpoints_total": 17,
+   "checkpoints": [
+    {
+     "name": "v",
+     "occurrence": 1,
+     "line": 3,
+     "status": "match"
+    },
+    {
+     "name": "pos_mask",
+     "occurrence": 1,
+     "line": 4,
+     "status": "match"
+    },
+    {
+     "name": "pos",
+     "occurrence": 1,
+     "line": 5,
+     "status": "match"
+    },
+    {
+     "name": "n_neg",
+     "occurrence": 1,
+     "line": 6,
+     "status": "match"
+    },
+    {
+     "name": "idx_big",
+     "occurrence": 1,
+     "line": 7,
+     "status": "match"
+    },
+    {
+     "name": "first_neg",
+     "occurrence": 1,
+     "line": 8,
+     "status": "match"
+    },
+    {
+     "name": "last_two_neg",
+     "occurrence": 1,
+     "line": 9,
+     "status": "match"
+    },
+    {
+     "name": "clipped",
+     "occurrence": 1,
+     "line": 10,
+     "status": "match"
+    },
+    {
+     "name": "clipped",
+     "occurrence": 2,
+     "line": 11,
+     "status": "match"
+    },
+    {
+     "name": "A",
+     "occurrence": 1,
+     "line": 12,
+     "status": "match"
+    },
+    {
+     "name": "r",
+     "occurrence": 1,
+     "line": 13,
+     "status": "mismatch"
+    },
+    {
+     "name": "c",
+     "occurrence": 1,
+     "line": 13,
+     "status": "mismatch"
+    },
+    {
+     "name": "lin",
+     "occurrence": 1,
+     "line": 14,
+     "status": "mismatch"
+    },
+    {
+     "name": "vals",
+     "occurrence": 1,
+     "line": 15,
+     "status": "mismatch"
+    },
+    {
+     "name": "any_neg",
+     "occurrence": 1,
+     "line": 16,
+     "status": "match"
+    },
+    {
+     "name": "all_small",
+     "occurrence": 1,
+     "line": 17,
+     "status": "match"
+    },
+    {
+     "name": "count_between",
+     "occurrence": 1,
+     "line": 18,
+     "status": "match"
+    }
+   ],
+   "final_mismatches": [
+    "c",
+    "lin",
+    "r",
+    "vals"
+   ],
+   "divergence": "Checkpoints matched: 13/17 (in MATLAB execution order).\nFirst divergence: variable 'r' (1st assignment), after MATLAB line 13: `[r, c] = find(A);`\n  r: value (expected float64 (5,), got int64 (5,)); first differing index (0,) (0-based); max abs err 3, max rel err 1; at (0,): expected 1. got 0.\nEverything before it matched: v, pos_mask, pos, n_neg, idx_big, first_neg, last_two_neg, clipped, A\n3 later checkpoint(s) also don't match (often a consequence of this one).\n\nFinal variables: Matched 12/16 MATLAB variables.\nMatching: A, all_small, any_neg, clipped, count_between, first_neg, idx_big, last_two_neg, n_neg, pos, pos_mask, v\nMismatches:\n- c: value (expected float64 (5,), got int64 (5,)); first differing index (0,) (0-based); max abs err 3, max rel err 1; at (0,): expected 1. got 0.\n- lin: value (expected float64 (4,), got int64 (4,)); first differing index (0,) (0-based); max abs err 6, max rel err 0.667; at (0,): expected 3. got 1.\n- r: value (expected float64 (5,), got int64 (5,)); first differing index (0,) (0-based); max abs err 3, max rel err 1; at (0,): expected 1. got 0.\n- vals: value (expected float64 (4,), got int64 (4,)); first differing index (0,) (0-base\n...(truncated)",
+   "t": 2.39
+  },
+  {
+   "stage": "retry",
+   "round": 2,
+   "feedback": "Checkpoints matched: 13/17 (in MATLAB execution order).\nFirst divergence: variable 'r' (1st assignment), after MATLAB line 13: `[r, c] = find(A);`\n  r: value (expected float64 (5,), got int64 (5,)); first differing index (0,) (0-based); max abs err 3, max rel err 1; at (0,): expected 1. got 0.\nEverything before it matched: v, pos_mask, pos, n_neg, idx_big, first_neg, last_two_neg, clipped, A\n3 later checkpoint(s) also don't match (often a consequence of this one).\n\nFinal variables: Matched 12/16 MATLAB variables.\nMatching: A, all_small, any_neg, clipped, count_between, first_neg, idx_big, last_two_neg, n_neg, pos, pos_mask, v\nMismatches:\n- c: value (expected float64 (5,), got int64 (5,)); first differing index (0,) (0-based); max abs err 3, max rel err 1; at (0,): expected 1. got 0.\n- lin: value (expected float64 (4,), got int64 (4,)); first differing index (0,) (0-based); max abs err 6, max rel err 0.667; at (0,): expected 3. got 1.\n- r: value (expected float64 (5,), got int64 (5,)); first differing index (0,) (0-based); max abs err 3, max rel err 1; at (0,): expected 1. got 0.\n- vals: value (expected float64 (4,), got int64 (4,)); first differing index (0,) (0-based); max abs err 4, max rel err 1.33; at (0,): expected 7. got 3.",
+   "t": 2.39
+  },
+  {
+   "stage": "repair",
+   "round": 2,
+   "tool": "run_python_snippet",
+   "args": "{'code': 'import numpy as np\\nA = np.array([[1, 0, 3], [0, 5, 0], [7, 0, 9]])\\nr, c = (x + 1 for x in np.unravel_index(np.where(A.flatten(order=\\'F\\'))[0], A.shape, order=\\'F\\'))\\nlin = np.where(A.fla",
+   "t": 37.88
+  },
+  {
+   "stage": "repair",
+   "round": 2,
+   "tool": "submit_fix",
+   "args": "{'diagnosis': \"MATLAB's find on a 2-D matrix ([r,c]=find(A)), linear find(A>2), and logical indexing A(A>2) all operate in column-major order, but np.where/A[mask] use row-major (C) order. Fixed by fl",
+   "t": 43.916
+  },
+  {
+   "stage": "diagnosis",
+   "round": 2,
+   "diagnosis": "MATLAB's find on a 2-D matrix ([r,c]=find(A)), linear find(A>2), and logical indexing A(A>2) all operate in column-major order, but np.where/A[mask] use row-major (C) order. Fixed by flattening A with order='F' before where/masking, and converting the column-major linear indices to (r,c) via np.unravel_index(..., order='F'), adding 1 for MATLAB's 1-based indexing.",
+   "submitted": true,
+   "t": 43.916
+  },
+  {
+   "stage": "run",
+   "round": 2,
+   "python_src": "import numpy as np\nfrom mmrand import rand, randn, randi, randperm, rng\n\n# Tier 2 - logical indexing and find: thresholding a measurement series.\n# Traps: find returns 1-based indices, find(...,n,'last'), [r,c]=find and A(mask) use column-major order.\nv = np.array([3, -1, 4, 1, -5, 9, 2, -6, 5, 3, 5, -8])\npos_mask = v > 0\npos = v[pos_mask]\nn_neg = np.sum(v < 0)\nidx_big = np.where(v > 4)[0] + 1\nfirst_neg = np.where(v < 0)[0][0] + 1\nlast_two_neg = np.where(v < 0)[0][-2:] + 1\nclipped = v.copy()\nclipped[clipped < -2] = -2\nA = np.array([[1, 0, 3], [0, 5, 0], [7, 0, 9]])\nr, c = (x + 1 for x in np.unravel_index(np.where(A.flatten(order='F'))[0], A.shape, order='F'))\nlin = np.where(A.flatten(order='F') > 2)[0] + 1\nvals = A.flatten(order='F')[A.flatten(order='F') > 2]\nany_neg = np.any(v < 0)\nall_small = np.all(np.abs(v) < 10)\ncount_between = np.sum((v >= 2) & (v <= 5))",
+   "t": 43.916
+  },
+  {
+   "stage": "compare",
+   "round": 2,
+   "matched": 16,
+   "total": 16,
+   "ok": true,
+   "checkpoints_matched": 17,
+   "checkpoints_total": 17,
+   "checkpoints": [
+    {
+     "name": "v",
+     "occurrence": 1,
+     "line": 3,
+     "status": "match"
+    },
+    {
+     "name": "pos_mask",
+     "occurrence": 1,
+     "line": 4,
+     "status": "match"
+    },
+    {
+     "name": "pos",
+     "occurrence": 1,
+     "line": 5,
+     "status": "match"
+    },
+    {
+     "name": "n_neg",
+     "occurrence": 1,
+     "line": 6,
+     "status": "match"
+    },
+    {
+     "name": "idx_big",
+     "occurrence": 1,
+     "line": 7,
+     "status": "match"
+    },
+    {
+     "name": "first_neg",
+     "occurrence": 1,
+     "line": 8,
+     "status": "match"
+    },
+    {
+     "name": "last_two_neg",
+     "occurrence": 1,
+     "line": 9,
+     "status": "match"
+    },
+    {
+     "name": "clipped",
+     "occurrence": 1,
+     "line": 10,
+     "status": "match"
+    },
+    {
+     "name": "clipped",
+     "occurrence": 2,
+     "line": 11,
+     "status": "match"
+    },
+    {
+     "name": "A",
+     "occurrence": 1,
+     "line": 12,
+     "status": "match"
+    },
+    {
+     "name": "r",
+     "occurrence": 1,
+     "line": 13,
+     "status": "match"
+    },
+    {
+     "name": "c",
+     "occurrence": 1,
+     "line": 13,
+     "status": "match"
+    },
+    {
+     "name": "lin",
+     "occurrence": 1,
+     "line": 14,
+     "status": "match"
+    },
+    {
+     "name": "vals",
+     "occurrence": 1,
+     "line": 15,
+     "status": "match"
+    },
+    {
+     "name": "any_neg",
+     "occurrence": 1,
+     "line": 16,
+     "status": "match"
+    },
+    {
+     "name": "all_small",
+     "occurrence": 1,
+     "line": 17,
+     "status": "match"
+    },
+    {
+     "name": "count_between",
+     "occurrence": 1,
+     "line": 18,
+     "status": "match"
+    }
+   ],
+   "final_mismatches": [],
+   "divergence": null,
+   "t": 44.05
+  },
+  {
+   "stage": "verdict",
+   "round": 0,
+   "verdict": "verified",
+   "matched": 16,
+   "total": 16,
+   "checkpoints_matched": 17,
+   "checkpoints_total": 17,
+   "message": "All 17 checkpoints and 16 final variables match (round 2).",
+   "best_python": "import numpy as np\nfrom mmrand import rand, randn, randi, randperm, rng\n\n# Tier 2 - logical indexing and find: thresholding a measurement series.\n# Traps: find returns 1-based indices, find(...,n,'last'), [r,c]=find and A(mask) use column-major order.\nv = np.array([3, -1, 4, 1, -5, 9, 2, -6, 5, 3, 5, -8])\npos_mask = v > 0\npos = v[pos_mask]\nn_neg = np.sum(v < 0)\nidx_big = np.where(v > 4)[0] + 1\nfirst_neg = np.where(v < 0)[0][0] + 1\nlast_two_neg = np.where(v < 0)[0][-2:] + 1\nclipped = v.copy()\nclipped[clipped < -2] = -2\nA = np.array([[1, 0, 3], [0, 5, 0], [7, 0, 9]])\nr, c = (x + 1 for x in np.unravel_index(np.where(A.flatten(order='F'))[0], A.shape, order='F'))\nlin = np.where(A.flatten(order='F') > 2)[0] + 1\nvals = A.flatten(order='F')[A.flatten(order='F') > 2]\nany_neg = np.any(v < 0)\nall_small = np.all(np.abs(v) < 10)\ncount_between = np.sum((v >= 2) & (v <= 5))",
+   "rounds": 2,
+   "usage": {
+    "prompt_tokens": 10590,
+    "completion_tokens": 4630,
+    "calls": 3
+   },
+   "elapsed": 44.04,
+   "flags": [],
+   "instrument_note": null,
+   "api_error": null,
+   "tool_calls": 2,
+   "t": 44.05
+  }
+ ]
+}

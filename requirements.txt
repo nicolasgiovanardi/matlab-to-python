@@ -1,0 +1,7 @@
+numpy
+scipy
+httpx
+python-dotenv
+pytest
+fastapi
+uvicorn
