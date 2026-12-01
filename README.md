@@ -9,6 +9,8 @@ agent finds the first divergence and fixes it.
 **Demo:** [huggingface.co/spaces/nicolasgiovanardi/matlab-to-python](https://huggingface.co/spaces/nicolasgiovanardi/matlab-to-python)
 (recorded runs replayed in the browser; run it locally to check your own scripts).
 
+![The reshape example: the first translation differs at line 8, the repair agent fixes it, and all 12 checkpoints match](docs/demo.gif)
+
 ## How it works
 
 1. **Pre-check.** The MATLAB script runs in GNU Octave. If Octave can't run it, nothing can be

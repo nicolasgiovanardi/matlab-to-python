@@ -227,15 +227,20 @@ function renderVerdict(v) {
   const box = $("verdict");
   box.className = `verdict ${v.verdict}`;
   $("verdict-word").textContent = VERDICT_WORDS[v.verdict] || v.verdict;
-  const parts = [];
-  if (v.checkpoints_total) parts.push(`${v.checkpoints_matched} of ${v.checkpoints_total} recorded values`);
-  if (v.total) parts.push(`${v.matched} of ${v.total} final variables`);
-  if (v.rounds) parts.push(`${v.rounds} attempt${v.rounds > 1 ? "s" : ""}`);
-  if (v.tool_calls) parts.push(`${v.tool_calls} agent steps`);
-  if (v.usage && v.usage.calls) parts.push(`${(v.usage.prompt_tokens + v.usage.completion_tokens).toLocaleString()} tokens`);
-  if (v.elapsed) parts.push(`${Math.round(v.elapsed)} s`);
-  let detail = parts.join(", ");
-  if (v.message) detail = `${v.message}${detail ? ` (${detail})` : ""}`;
+  // One sentence for the outcome, one for the cost. The counts are only spelled out when the
+  // pipeline sent no message (its message already states them).
+  const counts = [];
+  if (!v.message && v.checkpoints_total) counts.push(`${v.checkpoints_matched} of ${v.checkpoints_total} recorded values match`);
+  if (!v.message && v.total) counts.push(`${v.matched} of ${v.total} final variables match`);
+  const cost = [];
+  if (v.rounds) cost.push(`${v.rounds} attempt${v.rounds > 1 ? "s" : ""}`);
+  if (v.tool_calls) cost.push(`${v.tool_calls} agent step${v.tool_calls > 1 ? "s" : ""}`);
+  if (v.usage && v.usage.calls) cost.push(`${(v.usage.prompt_tokens + v.usage.completion_tokens).toLocaleString()} tokens`);
+  if (v.elapsed) cost.push(`${Math.round(v.elapsed)} s`);
+  const outcome = v.message ? v.message.replace(/\s*\(round \d+\)/, "").replace(/\.?$/, ".")
+                            : (counts.length ? counts.join(", ") + "." : "");
+  let detail = [outcome, cost.length ? cost.join(", ") + "." : ""].filter(Boolean).join(" ");
+  detail = detail.charAt(0).toUpperCase() + detail.slice(1);
   if (v.instrument_note) detail += ` Note: ${v.instrument_note}.`;
   const unhandled = (v.flags || []).filter((f) => f !== "random");
   if (unhandled.length) detail += ` Flagged: ${unhandled.join(", ")} (clocks are not compared).`;
