@@ -113,4 +113,10 @@ protects the API budget either way.
   no signals to other processes), with CPU, memory and output limits. The server's environment,
   which holds the API key, is unreadable to it. Python is also checked before it runs: imports are
   limited to NumPy, SciPy, math and plotting, with no file access. The filter can't restrict
-  which files are *read*, so the public deployment runs in a container that holds only the app.
+  which files are *read*, so a live server should run from the Docker image, which holds only the
+  app (with its files read-only). The public demo is static and runs no code at all.
+
+## License
+
+MIT (see `LICENSE`). The external benchmark scripts in `benchmark/scripts/external/` come from
+TheAlgorithms/MATLAB-Octave and keep their own MIT licence (`LICENSE-TheAlgorithms`).
