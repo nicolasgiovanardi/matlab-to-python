@@ -18,7 +18,7 @@ WORKDIR /home/user/app
 COPY requirements.txt .
 RUN pip install -r requirements.txt
 
-# Root-owned: the code under test (uid 1000) can't rewrite the app it runs in (review finding).
+# Root-owned: the code under test (uid 1000) can't rewrite the app it runs in.
 COPY . .
 
 USER user

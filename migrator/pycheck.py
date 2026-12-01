@@ -18,7 +18,7 @@ import ast
 ALLOWED_MODULES = {
     "numpy", "scipy", "math", "cmath", "matplotlib", "functools", "itertools", "collections",
     "copy", "fractions", "statistics", "numbers", "mmrand",
-}   # typing, dataclasses and operator were dropped: each offered a way to reach builtins (review)
+}   # typing, dataclasses and operator were dropped: each offered a way to reach builtins
 BLOCKED_SUBMODULES = ("numpy.ctypeslib", "scipy.io", "numpy.lib.format", "matplotlib.cbook")
 BLOCKED_NAMES = {
     "open", "exec", "eval", "compile", "__import__", "globals", "locals", "vars", "getattr",
@@ -28,7 +28,7 @@ BLOCKED_NAMES = {
 BLOCKED_ATTRIBUTES = {
     "load", "save", "savez", "savez_compressed", "loadtxt", "savetxt", "genfromtxt", "fromfile",
     "tofile", "memmap", "fromregex", "savefig", "imsave", "imread", "dump", "dumps", "ctypeslib",
-    # ways back to modules and builtins found in the final review
+    # ways back to modules and builtins
     "sys", "os", "modules", "builtins", "lib", "DataSource", "get_type_hints", "attrgetter",
     "methodcaller", "cbook", "to_filehandle", "open_file_cm", "get_sample_data",
 }

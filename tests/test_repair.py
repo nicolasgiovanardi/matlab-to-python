@@ -162,13 +162,13 @@ def test_default_repair_model_is_mistral_large():
     assert REPAIR_MODEL == "mistral-large-latest"
 
 
-# --- Phase 2b review fixes
+# --- Budget, hardcoding and baseline rules
 def multi(*calls_):
     return {"role": "assistant", "content": "", "tool_calls": [c["tool_calls"][0] | {"id": f"m{i}"}
                                                                for i, c in enumerate(calls_)]}
 
 
-def test_review_1_tool_calls_capped_within_one_reply():
+def test_1_tool_calls_capped_within_one_reply():
     fc = ToolClient([multi(*[call("read_python", start=1, end=2)] * 20)])
     out = repair(make_ctx(), fc, max_tool_calls=8)
     results = tool_results(fc, 1) if len(fc.requests) > 1 else []
@@ -177,7 +177,7 @@ def test_review_1_tool_calls_capped_within_one_reply():
     assert len(executed) <= 8
 
 
-def test_review_2_hardcoded_expected_values_rejected():
+def test_2_hardcoded_expected_values_rejected():
     hard = "import numpy as np\nx = np.array([1, 2, 3])\ny = np.array([1.0, 3.0, 6.0])\nz = y.sum()\n"
     fc = ToolClient([call("get_expected_value", name="y"),
                      call("submit_fix", diagnosis="paste", python_source=hard),
@@ -187,12 +187,12 @@ def test_review_2_hardcoded_expected_values_rejected():
     assert out.python_src == FIXED
 
 
-def test_review_2_prompt_forbids_hardcoding():
+def test_2_prompt_forbids_hardcoding():
     from migrator.repair import SYSTEM
     assert "hardcode" in SYSTEM.lower()
 
 
-def test_review_3_tools_follow_latest_submission():
+def test_3_tools_follow_latest_submission():
     fc = ToolClient([call("submit_fix", diagnosis="a", python_source=WRONG + "# NEW\n"),
                      call("read_python", start=5, end=5), call("get_divergence"),
                      call("submit_fix", diagnosis="b", python_source=FIXED)])
@@ -202,13 +202,13 @@ def test_review_3_tools_follow_latest_submission():
     assert "y" in tool_results(fc, 3)[-1]["content"]
 
 
-def test_review_4_original_program_is_the_baseline():
+def test_4_original_program_is_the_baseline():
     worse = "x = 0\ny = 0\nz = 0\n"
     fc = ToolClient([call("submit_fix", diagnosis="worse", python_source=worse)] * 8)
     assert repair(make_ctx(), fc).python_src is None
 
 
-def test_review_5_api_error_keeps_round_best():
+def test_5_api_error_keeps_round_best():
     better = "import numpy as np\nx = np.array([1, 2, 3])\ny = np.cumsum(x)\nz = 0\n"
 
     class Failing(ToolClient):
@@ -221,7 +221,7 @@ def test_review_5_api_error_keeps_round_best():
     assert out.api_error == "429 exhausted" and out.python_src == better
 
 
-def test_review_6_empty_reply_not_sent_back_as_empty_assistant_message():
+def test_6_empty_reply_not_sent_back_as_empty_assistant_message():
     fc = ToolClient([{"role": "assistant", "content": ""},
                      call("submit_fix", diagnosis="d", python_source=FIXED)])
     repair(make_ctx(), fc)
@@ -229,7 +229,7 @@ def test_review_6_empty_reply_not_sent_back_as_empty_assistant_message():
                    for m in fc.requests[1]["messages"])
 
 
-def test_review_malformed_function_field_is_error_text():
+def test_malformed_function_field_is_error_text():
     bad = {"role": "assistant", "content": "", "tool_calls": [
         {"id": "a", "type": "function", "function": None},
         {"id": "b", "type": "function", "function": {"name": "read_python", "arguments": 5}}]}

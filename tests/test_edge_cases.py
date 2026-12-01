@@ -1,4 +1,4 @@
-"""Deferred minor findings from the Phase 1 review (M1-M3, M5-M9)."""
+"""Edge cases in comparison, the API client, code extraction and the evaluation script."""
 import httpx
 import numpy as np
 import pytest

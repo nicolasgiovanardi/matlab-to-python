@@ -156,7 +156,7 @@ def test_stream_keepalive_while_waiting():
     gate.set()
 
 
-def test_review_global_hourly_cap_on_live_runs():
+def test_global_hourly_cap_on_live_runs():
     m = RunManager(migrate_fn=FakeMigrate(), client_factory=lambda: object(), per_hour=10, global_per_hour=2)
     m.submit("x = 1;", "agent", "a")
     m.submit("x = 1;", "agent", "b")
@@ -164,7 +164,7 @@ def test_review_global_hourly_cap_on_live_runs():
         m.submit("x = 1;", "agent", "c")
 
 
-def test_review_rejected_submissions_leave_no_entries():
+def test_rejected_submissions_leave_no_entries():
     m = RunManager(migrate_fn=FakeMigrate(), client_factory=lambda: object(), max_queue=0)
     for i in range(5):
         with pytest.raises(InputError):

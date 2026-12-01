@@ -88,7 +88,7 @@ def test_interrupt_still_writes_markdown(tmp_path, monkeypatch):
     assert "1/1" in (tmp_path / "results" / "run5" / "results.md").read_text()
 
 
-# --- final review I3: API errors are retried on resume and counted separately
+# --- API errors are retried on resume and counted separately
 def test_api_error_is_not_done_and_reported(tmp_path, monkeypatch):
     scripts = make_scripts(tmp_path, ["t1_a.m"])
 

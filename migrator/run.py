@@ -12,7 +12,7 @@ Why it is built this way:
   (LLM-written, or user-supplied on the public demo). Unpickling a file it could tamper with
   would run its code in *this* process, which holds the API key. JSON + ``np.load(allow_pickle=False)``
   are data-only formats.
-* **Isolation per run (Phase 1 level).** Every run gets a fresh temp dir as its working dir *and*
+* **Isolation per run.** Every run gets a fresh temp dir as its working dir *and*
   as ``HOME`` (so Octave doesn't write history/config into the user's home), a minimal
   environment (the API key is not inherited through ``env``), a wall-clock timeout that kills
   the process group, and resource limits (address space, output file size).
@@ -292,7 +292,7 @@ def run_octave(matlab_src: str, timeout: float = 10.0, checkpoints: bool = False
         cmd = [octave_bin(), "--norc", "--quiet", "--no-history", "--no-gui", "main.m"]
         if use_sandbox:   # a launcher installs the filter, then execs Octave
             # Passed with -c, not written to the run dir: run dirs share one user, so another
-            # run's code could overwrite a file there before it executes (review follow-up).
+            # run's code could overwrite a file there before it executes.
             cmd = [sys.executable, "-I", "-c", _SANDBOX_SRC, "exec", os.path.abspath(cmd[0])] + cmd[1:]
         status, stdout, stderr, elapsed = _execute(cmd, tmp, timeout, _MEM_LIMIT_OCTAVE)
         limited = _limit_result(status, "Octave", timeout, stdout, stderr, elapsed)

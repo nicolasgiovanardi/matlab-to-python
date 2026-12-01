@@ -101,7 +101,7 @@ def test_examples_framed_as_course_work(client):
     assert all(t.startswith(("Lab:", "Homework:")) for t in titles)
 
 
-def test_review_dropping_the_cookie_does_not_reset_the_limit(client):
+def test_dropping_the_cookie_does_not_reset_the_limit(client):
     for _ in range(3):
         client.cookies.clear()
         assert client.post("/api/runs", json={"source": "x = 1;", "mode": "agent"}).status_code == 200
@@ -109,7 +109,7 @@ def test_review_dropping_the_cookie_does_not_reset_the_limit(client):
     assert client.post("/api/runs", json={"source": "x = 1;", "mode": "agent"}).status_code == 429
 
 
-def test_review_forwarded_ip_used_only_behind_a_trusted_proxy(client, monkeypatch):
+def test_forwarded_ip_used_only_behind_a_trusted_proxy(client, monkeypatch):
     monkeypatch.setenv("MM_TRUST_PROXY", "1")
     for i in range(4):   # four different visitors behind the proxy: none is limited
         r = client.post("/api/runs", json={"source": "x = 1;", "mode": "agent"},

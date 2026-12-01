@@ -100,7 +100,7 @@ def test_cli_writes_output_and_exit_code(tmp_path, capsys):
     assert "verified" in capsys.readouterr().out
 
 
-# --- final review I3: API failures are not ordinary verdicts
+# --- API failures are not ordinary verdicts
 def test_api_failure_on_translate_is_flagged():
     r = migrate("y = 6;", FakeClient([], fail_after=0))
     assert r.api_error and "API gave up" in r.api_error
@@ -115,7 +115,7 @@ def test_normal_run_has_no_api_error():
     assert migrate("y = 6;", FakeClient([py("y = 6")])).api_error is None
 
 
-# --- Phase 2a: checkpoint-level verification
+# --- checkpoint-level verification
 def test_wrong_intermediate_is_partial_even_if_final_matches():
     r = migrate("x = 1;\nx = x + 1;", FakeClient([py("x = 5\nx = 2")] * 2), max_rounds=2)
     assert r.verdict == "partial" and r.matched == r.total == 1
@@ -163,7 +163,7 @@ def test_compare_event_carries_checkpoint_statuses():
     assert [(c["name"], c["status"], c["line"]) for c in cmp["checkpoints"]] == [("x", "match", 1), ("y", "mismatch", 2)]
 
 
-# --- Phase 3: events carry everything the web UI needs
+# --- events carry everything the web UI needs
 def test_events_carry_ui_payload_and_are_json():
     import json
     events = []

@@ -124,7 +124,7 @@ def test_scalar_preview_has_no_empty_index():
     assert m.preview == "expected 6. got 4."
 
 
-# --- final review C1: char matrices must never match by type alone
+# --- char matrices must never match by type alone
 def test_char_matrix_vs_numeric_is_mismatch():
     assert compare_values("c", np.array(["ab", "cd"]), np.zeros(3)).kind == "type"
 

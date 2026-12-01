@@ -74,7 +74,7 @@ def test_hoist_ignores_function_in_comment():
     assert hoist_local_functions(src) == src
 
 
-# --- final review C2: function handles in the workspace must not break the run
+# --- function handles in the workspace must not break the run
 @octave
 def test_octave_function_handle_in_workspace():
     r = run_octave("f = @(x) x.^2;\ny = f(3);")
@@ -82,7 +82,7 @@ def test_octave_function_handle_in_workspace():
     assert r.variables["y"] == 9 and "f" not in r.variables
 
 
-# --- final review I4: hoisting must ignore 'function' inside comments
+# --- hoisting must ignore 'function' inside comments
 def test_hoist_ignores_function_in_block_comment():
     src = "%{\nfunction usage: computes the mean\n%}\nx = 1;"
     assert hoist_local_functions(src) == src

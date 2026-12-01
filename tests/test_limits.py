@@ -1,4 +1,5 @@
-"""Deferred minors from the final review of phases 3 and 4."""
+"""Resource limits and edge cases: output size, asynchronous event stream, random-number edge
+cases, Last-Event-ID parsing, memory limit and Docker ignore rules."""
 import inspect
 from pathlib import Path
 
@@ -13,7 +14,7 @@ from migrator.verify import prepare_reference, verify_python
 ROOT = Path(__file__).resolve().parent.parent
 
 
-# 8: compressed -v7 output let a tiny script make the server load gigabytes.
+# Compressed -v7 output: a few KB of zeros must not make the server load gigabytes.
 @pytest.mark.octave
 def test_octave_output_is_capped_by_the_file_size_limit():
     res = run_octave("A = zeros(3000);")          # 72 MB of doubles, a few KB compressed
@@ -21,7 +22,7 @@ def test_octave_output_is_capped_by_the_file_size_limit():
     assert run_octave("A = zeros(300);").ok       # 720 KB: fine
 
 
-# 9: synchronous SSE generators held a thread-pool thread per open stream.
+# An open event stream must not hold a server thread.
 def test_event_stream_is_asynchronous():
     from app.runs import RunManager
     from app.server import create_app
@@ -33,7 +34,7 @@ def test_event_stream_is_asynchronous():
     assert inspect.iscoroutinefunction(route.endpoint)
 
 
-# 10: randomness edge cases.
+# Random-number edge cases.
 @pytest.mark.octave
 @pytest.mark.parametrize("matlab, python", [
     ("a = rand(-1, 3);\nb = rand(1, 2);", "from mmrand import rand\na = rand(-1, 3)\nb = rand(1, 2)\n"),
@@ -56,7 +57,7 @@ def test_stream_covers_a_million_values():
     assert randomness.STREAM_LENGTH >= 1_000_000
 
 
-# 11: non-ASCII digits in Last-Event-ID raised a 500.
+# Non-ASCII digits in Last-Event-ID must not cause a server error.
 def test_unicode_digit_last_event_id_is_ignored():
     from app.runs import RunManager
     from app.server import create_app
@@ -67,7 +68,7 @@ def test_unicode_digit_last_event_id_is_ignored():
         assert resp.status_code == 200
 
 
-# 12: config drift.
+# Limits and ignore rules match the spec.
 def test_python_memory_limit_matches_spec():
     assert run._MEM_LIMIT_PYTHON == 512 << 20
 

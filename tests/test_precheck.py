@@ -73,7 +73,7 @@ def test_ok_returns_reference():
     assert r.ok and r.kind == "ok" and r.reference.variables["x"] == 1
 
 
-# --- final review I1: common engineering names used as variables are fine
+# --- common engineering names used as variables are fine
 def test_forbidden_names_as_variables_are_ok():
     assert static_check("cd = 0.47;\nF = 0.5*1.2*3^2*cd*2;").ok
     assert static_check("load = 500;\nstress = load/0.01;").ok

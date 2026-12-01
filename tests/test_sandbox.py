@@ -99,15 +99,15 @@ def test_required_sandbox_fails_closed(monkeypatch):
     assert not res.ok and "sandbox" in res.error.lower()
 
 
-# --- Final review (phases 3-4): attacks the first filter missed --------------------------------
+# --- Attacks on other processes and on the kernel ------------------------------------------
 
 LIBC = "import ctypes, os\nlibc = ctypes.CDLL(None, use_errno=True)\n"
 
 
 @needs_sandbox
 @pytest.mark.octave
-def test_review_octave_cannot_run_shell_commands():
-    # Seen in review: builtin('system', ...) and popen gave a shell inside the container.
+def test_octave_cannot_run_shell_commands():
+    # builtin('system', ...) and popen gave a shell inside the container.
     res = run_octave("[s, o] = system('echo hi');\nr = s;")
     assert not res.ok or res.variables["r"] != 0
     res = run_octave("[s, o] = builtin('system', 'echo hi');\nr = s;")
@@ -115,13 +115,13 @@ def test_review_octave_cannot_run_shell_commands():
 
 
 @needs_sandbox
-def test_review_python_child_cannot_sigqueue_other_processes():
+def test_python_child_cannot_sigqueue_other_processes():
     res = run_python(LIBC + "rc = libc.sigqueue(os.getppid(), 0, 0)\n")
     assert res.ok and res.variables["rc"] == -1
 
 
 @needs_sandbox
-def test_review_python_child_cannot_change_other_processes_limits_or_priority():
+def test_python_child_cannot_change_other_processes_limits_or_priority():
     src = LIBC + ("old = (ctypes.c_uint64 * 2)()\n"
                   "rc1 = libc.prlimit(os.getppid(), 7, None, old)\n"
                   "rc2 = libc.setpriority(0, os.getppid(), 10)\n"
@@ -132,7 +132,7 @@ def test_review_python_child_cannot_change_other_processes_limits_or_priority():
 
 
 @needs_sandbox
-def test_review_io_uring_and_new_sessions_are_denied():
+def test_io_uring_and_new_sessions_are_denied():
     res = run_python(LIBC + "rc1 = libc.syscall(425, 4, ctypes.create_string_buffer(120))\n"
                             "rc2 = libc.setsid()\nrc3 = libc.setpgid(0, 0)\n")
     assert res.ok and res.variables["rc1"] == -1 and res.variables["rc2"] == -1

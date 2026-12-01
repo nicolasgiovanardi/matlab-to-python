@@ -4,7 +4,7 @@ Why it is built this way:
 
 * **A fixed, bounded loop, not a free-form agent.** Every run does at most ``max_rounds``
   translate/retry calls and each execution has a timeout, so a demo can't hang or burn budget
-  (spec anti-goal). Phase 2 replaces the *feedback* step with checkpoint debugging. The loop
+  (spec anti-goal). The checkpoint and agent modes replace only the *feedback* step; the loop
   shape stays the same.
 * **The reference comes from the pre-check's Octave run**, so MATLAB runs once per migration.
 * **Feedback is concrete.** On a Python crash the model gets the traceback. On a mismatch it

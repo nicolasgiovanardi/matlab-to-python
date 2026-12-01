@@ -19,7 +19,7 @@ Why it is built this way:
   report false failures.
 * **Diagnoses, not just booleans.** Each mismatch says *what kind* it is (missing, type,
   shape, transposed, off_by_one, value), where the first bad element is, and how big the error
-  is. That report is what the retry prompt (and, in Phase 2, the repair agent) acts on. An
+  is. That report is what the retry prompt and the repair agent act on. An
   integer array that is off by exactly 1 everywhere is almost always 0- vs 1-based indexing.
 """
 from __future__ import annotations

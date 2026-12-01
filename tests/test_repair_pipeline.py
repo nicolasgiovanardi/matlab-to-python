@@ -103,7 +103,7 @@ def test_eval_agent_defaults_to_repair_model(tmp_path, monkeypatch):
     assert seen["repair_model"] == "mistral-large-latest" and rec["repair_model"] == "mistral-large-latest"
 
 
-def test_review_5_pipeline_verifies_best_after_api_error():
+def test_5_pipeline_verifies_best_after_api_error():
     better = "import numpy as np\nx = np.array([1, 2, 3])\ny = np.cumsum(x)\nz = 0\n"
 
     class Failing(ToolClient):

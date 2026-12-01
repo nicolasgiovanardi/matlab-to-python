@@ -149,7 +149,7 @@ def _expected(ctx: RepairContext, name: str, occurrence: int = 1) -> str:
 
 def _snippet(ctx: RepairContext, code: str, prelude_lines: int | None, timeout: float) -> str:
     prelude = "\n".join(ctx.python_src.splitlines()[: max(0, int(prelude_lines or 0))])
-    blocked = check_python((prelude + "\n" + code) if prelude else code)   # the prelude too (review)
+    blocked = check_python((prelude + "\n" + code) if prelude else code)   # the prelude too: it is the latest submission
     if blocked:
         return f"Not run. Not allowed: {blocked}. Use only NumPy, SciPy and math, with no file access."
     run = run_python((prelude + "\n" + code) if prelude else code, timeout=timeout)

@@ -74,7 +74,7 @@ class RunManager:
         self._client_factory = client_factory
         self._repair_model = repair_model
         self._max_queue, self._per_hour, self._ttl, self._clock = max_queue, per_hour, ttl, clock
-        self._global_per_hour = global_per_hour   # caps API spending whoever asks (review finding)
+        self._global_per_hour = global_per_hour   # caps API spending whoever asks
         self._runs: dict[str, Run] = {}
         self._pending: deque[Run] = deque()
         self._submissions: dict[str, deque[float]] = {}

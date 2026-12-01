@@ -23,4 +23,18 @@ has no random numbers or clocks, and leaves at least two variables to compare
 | `t4_structs_cells.m` | 4 structure | Small sensor registry | nested structs, struct arrays, `[s.field]`, `cellfun(..., 'UniformOutput', false)`, `fieldnames` |
 | `t4_control_flow.m` | 4 structure | Newton's method, unit dispatch, Collatz | `while true` + `break`, `switch` on strings with a cell case, `otherwise` → NaN |
 
-External scripts (with licences and sources in `external/SOURCES.md`) are added in Phase 2.
+## External scripts
+
+`scripts/external/` holds 5 scripts by other authors, from
+[TheAlgorithms/MATLAB-Octave](https://github.com/TheAlgorithms/MATLAB-Octave) (MIT). Each is the
+original code with a small driver that calls it on fixed inputs; sources and licence are in
+`external/SOURCES.md` and `external/LICENSE-TheAlgorithms`. They are the fairer test, since none of
+the tool's prompts or hints were tuned on them. One of them, `ext_heap_sort`, uses nested functions,
+which Octave can't run in a script, so the tool correctly reports it as "can't verify".
+
+## Reference translations
+
+`reference/` holds one hand-written, faithful Python translation per development script. They
+are not used by the pipeline or the benchmark score. They test the checker itself: if a correct
+translation did not verify, the problem would be in the instrumentation or the comparison, not in
+the model (`tests/test_reference.py` runs all 15 and requires every checkpoint to match).

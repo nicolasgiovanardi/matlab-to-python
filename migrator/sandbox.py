@@ -109,7 +109,7 @@ def apply(no_exec: bool) -> None:
         for name in ("ptrace", "process_vm_readv", "process_vm_writev", "pidfd_send_signal",
                      "pidfd_getfd", "tkill", "unshare", "setns", "mount", "keyctl", "add_key",
                      "request_key", "bpf", "perf_event_open", "userfaultfd",
-                     # io_uring can create sockets without socket() (review finding)
+                     # io_uring can create sockets without socket()
                      "io_uring_setup", "io_uring_enter", "io_uring_register",
                      # acting on other processes: priority, I/O class, memory advice, comparison
                      "setpriority", "ioprio_set", "process_madvise", "kcmp",
@@ -117,7 +117,7 @@ def apply(no_exec: bool) -> None:
                      "setsid", "setpgid"):
             rule(name)
         # Signals only to itself: no killing the server, no kill(-1) on every process of the user.
-        # sigqueue goes through rt_sigqueueinfo, which the first version missed (review finding).
+        # sigqueue goes through rt_sigqueueinfo, which needs its own rule.
         for name in ("kill", "tgkill", "rt_sigqueueinfo", "rt_tgsigqueueinfo"):
             rule(name, deny, (0, _CMP_NE, me, 0))
         # Calls that take a pid act on the caller only with pid 0 (its own limits, scheduling).
@@ -125,7 +125,7 @@ def apply(no_exec: bool) -> None:
                      "sched_setattr", "move_pages", "migrate_pages"):
             rule(name, deny, (0, _CMP_NE, 0, 0))
         # No new processes, for Octave too: without fork, system() and popen() fail, and nothing
-        # can outlive the run (review finding: builtin('system', ...) gave a shell).
+        # can outlive the run (for example via builtin('system', ...)).
         for name in ("fork", "vfork"):
             rule(name)
         rule("clone", deny, (0, _CMP_MASKED_EQ, CLONE_THREAD, 0))   # threads only

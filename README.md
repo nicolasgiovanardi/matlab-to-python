@@ -6,6 +6,14 @@ script to NumPy/SciPy **and proves the result is numerically equivalent**. It ru
 programs, compares every intermediate value against GNU Octave, and when they differ, a repair
 agent finds the first divergence and fixes it.
 
+**Built on Mistral models,** through the Mistral API: **Codestral** writes the translation and
+**Mistral Large** drives the repair agent with function calling. The checking itself is done by
+the tool, never by a model.
+
+The tool is built for migrating codebases. The demo shows it on course lab scripts, because that's
+where most engineers first meet MATLAB and where a student who'd rather work in Python needs a
+translation they can trust.
+
 **Demo:** [huggingface.co/spaces/nicolasgiovanardi/matlab-to-python](https://huggingface.co/spaces/nicolasgiovanardi/matlab-to-python)
 (recorded runs replayed in the browser; run it locally to check your own scripts).
 
@@ -15,22 +23,19 @@ agent finds the first divergence and fixes it.
 
 1. **Pre-check.** The MATLAB script runs in GNU Octave. If Octave can't run it, nothing can be
    verified, so it is not translated ("can't verify").
-2. **Translate.** Codestral writes a Python version that keeps MATLAB's variable names.
+2. **Translate.** Codestral (Mistral) writes a Python version that keeps MATLAB's variable names.
 3. **Instrument both programs.** The tool (never the model) records every variable after each
    top-level statement, plus the return values of local functions at each call.
 4. **Compare.** Recordings are aligned by variable and assignment number and compared within
    `rtol=1e-6, atol=1e-9`. MATLAB/NumPy differences are normalised: 1×N vs 1-D, cells vs
    lists, structs vs dicts. The report names the **first divergence** with its MATLAB line,
    and its kind (value, shape, transposed, off-by-one, missing).
-5. **Repair.** A tool-using agent (Mistral Large by default) reads both programs, asks for
+5. **Repair.** A tool-using agent (Mistral Large, with Mistral function calling) reads both programs, asks for
    MATLAB's expected values, runs Python snippets to test a hypothesis, and submits a fix. The
    fix is verified on the spot. Limits: 5 rounds, 8 tool calls per round.
 
 **Verified** means every checkpoint *and* every final variable matched. Anything less is
 reported as partial, with the details.
-
-The web demo is written for students: the MATLAB in most courses comes from a professor's
-lab scripts, and that is where a checked translation helps first.
 
 ## Results
 
@@ -55,13 +60,33 @@ gets 5 rounds per script.
   toward testing instead of only reading values, a re-run scored the same 19/20 with fewer
   resources: 22 tool calls instead of 35, 6 minutes instead of 21, and 114k tokens instead of
   206k. The hardest script, `t4_structs_cells`, went from 3 attempts and 15 minutes to 2
-  attempts and 2 minutes (`docs/results/C_agent_large3.md`).
+  attempts and 2 minutes ([`docs/results/C_agent_large3.md`](docs/results/C_agent_large3.md)).
 - Full per-script tables are in [`docs/results/`](docs/results/). The programs behind each
   "verified" are saved by `eval.py` and were checked for hardcoded answers.
 
 **Caveats.** These are single runs, and model output varies between runs by about ±2 scripts on
 the retry modes. Some feedback hints (aliasing, writes into copies) were developed while looking
 at one development script. The external scripts are the fairer test.
+
+## Related work
+
+- **Rule-based converters** such as [SMOP](https://github.com/victorlei/smop) and
+  [matlab2python](https://github.com/ebranlard/matlab2python) rewrite syntax, but don't check
+  that the result computes the same numbers.
+- **[arbablatif/matlab-to-python-agent](https://github.com/arbablatif/matlab-to-python-agent)**
+  is the closest LLM project: it compares the *final* variables with values saved from a MATLAB
+  run and retries with the failing checks. That corresponds to the first row of the results table
+  above.
+
+What this project adds:
+- **Intermediate checkpoints and first-divergence localisation.** Every variable is compared
+  after each statement, so a mismatch is reported at the line where it starts, not only at the end.
+- **A tool-using repair agent.** It inspects expected values and tests fixes in Python before
+  submitting them.
+- **A measured comparison of the three feedback strategies** on the same 20 scripts, 5 of them by
+  other authors.
+- **No MATLAB licence needed, and safe to expose:** a live Octave reference, a sandbox, and
+  injected random numbers.
 
 ## Run it
 

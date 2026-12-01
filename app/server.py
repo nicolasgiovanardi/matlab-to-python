@@ -52,7 +52,7 @@ def create_app(manager: RunManager | None = None) -> FastAPI:
 
     def client_key(request: Request) -> tuple[str, str | None]:
         """Rate-limit key = the visitor's IP address, not the cookie, which a script can simply
-        drop (review finding). Behind a proxy that sets X-Forwarded-For (Hugging Face, most
+        drop. Behind a proxy that sets X-Forwarded-For (Hugging Face, most
         hosts), set MM_TRUST_PROXY=1 to use the first address in that header; never trust the
         header otherwise, since any client can send it. The cookie is still set for the browser."""
         ip = request.client.host if request.client else "unknown"
@@ -114,7 +114,7 @@ def create_app(manager: RunManager | None = None) -> FastAPI:
             start = int(last_id) + 1
 
         async def gen():
-            # Asynchronous, polling the manager: an open stream costs no thread (review minor).
+            # Asynchronous, polling the manager: an open stream costs no thread.
             i, idle = max(0, start), 0.0
             while True:
                 snap = manager.snapshot(run_id, i)

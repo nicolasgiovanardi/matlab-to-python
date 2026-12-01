@@ -5,7 +5,7 @@ Two gates:
 1. **Static check** (cheap, no execution): size limit, shell escapes and forbidden calls
    (system, eval, file I/O, input). Forbidden calls are unsafe to run on a public demo, or
    can't be compared deterministically. It also flags nondeterminism (random numbers, clocks),
-   which Phase 4 handles. Comments and string literals are blanked first, so ``% system(...)``
+   which are injected (random numbers) or not compared (clocks). Comments and string literals are blanked first, so ``% system(...)``
    or ``'input'`` don't trigger false rejections.
 2. **Octave dry run:** if the original doesn't run in Octave, nothing can be verified, so the
    verdict is "can't verify" rather than a blind translation (spec non-goal). The run's
@@ -23,7 +23,7 @@ from migrator.run import RunResult, run_octave
 MAX_LINES = 300
 FORBIDDEN = ["system", "unix", "dos", "eval", "evalin", "evalc", "feval", "input", "keyboard",
              "fopen", "load", "save", "delete", "mkdir", "rmdir", "cd", "web", "urlread", "webread",
-             # Final review: processes, indirection, files, network, foreign code, environment.
+             # Processes, indirection, files, network, foreign code, environment.
              # The sandbox already blocks processes and network; this layer rejects the script with
              # a clear reason before anything runs, and covers file access, which seccomp can't.
              "builtin", "str2func", "popen", "popen2", "fork", "exec", "spawn", "waitpid",

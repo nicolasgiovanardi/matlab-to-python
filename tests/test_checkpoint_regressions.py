@@ -1,4 +1,5 @@
-"""Regression tests for the Phase 2a review findings (C1, I1-I6) and the live-run feedback issue."""
+"""Checkpoint regressions: `ans` never overwritten, catch variables, sampling of function calls,
+internal calls of library functions, failed dumps, alignment, tuple returns and mutators."""
 import numpy as np
 import pytest
 

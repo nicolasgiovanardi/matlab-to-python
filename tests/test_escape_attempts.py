@@ -1,4 +1,5 @@
-"""Fixes for the final review of phases 3 and 4 (one test per finding)."""
+"""Escape attempts by untrusted code: blocked MATLAB functions, Python check bypasses, read-only app
+files, and nothing executable in the shared run directory."""
 from pathlib import Path
 
 import pytest
@@ -9,7 +10,7 @@ from migrator.pycheck import check_python
 ROOT = Path(__file__).resolve().parent.parent
 
 
-# Finding 1 (second layer): process, file and indirection functions the pre-check let through.
+# MATLAB functions that start processes, touch files or call functions by name are rejected.
 @pytest.mark.parametrize("src", [
     "[s, o] = builtin('system', 'id');",
     "f = str2func('disp');",
@@ -47,7 +48,7 @@ def test_precheck_still_accepts_function_handles_and_benchmark():
         assert static_check(f.read_text()).ok, f.name
 
 
-# Finding 5: pycheck bypasses.
+# Known ways around the Python check.
 @pytest.mark.parametrize("src", [
     "import typing\ntyping.get_type_hints(f)",
     "import operator\ng = operator.attrgetter('x')",
@@ -57,7 +58,7 @@ def test_precheck_still_accepts_function_handles_and_benchmark():
     "import math\nb = math._builtins",
     "x = (1).real.__self__",
 ])
-def test_pycheck_rejects_review_bypasses(src):
+def test_pycheck_rejects_known_bypasses(src):
     assert check_python(src) is not None
 
 
@@ -73,14 +74,14 @@ def test_snippet_checks_the_prelude_too():
     assert "not allowed" in out
 
 
-# Finding 2: the code under test must not be able to rewrite the app's files.
+# The code under test must not be able to rewrite the app's files.
 def test_dockerfile_app_files_are_root_owned():
     d = (ROOT / "Dockerfile").read_text()
     assert "--chown=user" not in d
 
 
-# Found while re-running the review probes: run directories all belong to the same user, so code
-# in one run could overwrite another run's runner or sandbox module before it starts. Nothing that
+# Run directories all belong to the same user, so code in one run could overwrite another run's
+# runner or sandbox module before it starts. Nothing that
 # runs before the filter may live in the (writable) run directory.
 def test_runner_and_sandbox_are_not_files_in_the_run_dir():
     from migrator.run import run_python

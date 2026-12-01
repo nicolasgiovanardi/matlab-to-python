@@ -2,7 +2,7 @@
 
 We call the REST endpoint directly with httpx instead of using the SDK. The surface we need is
 one endpoint, httpx's MockTransport makes it testable without the network, and it can't be
-broken by an SDK version change. Function calling (Phase 2) is the same endpoint with a
+broken by an SDK version change. Function calling (used by the repair agent) is the same endpoint with a
 ``tools`` field.
 """
 from __future__ import annotations
